@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/theme/theme-provider";
 import { ApolloWrapper } from "@/lib/apollo/apollo-wrapper";
 import { UserProvider } from "@/hooks/use-user";
 import { LanguageProvider } from "@/hooks/use-language";
+import { PayoffBridgeProvider } from "@/hooks/use-payoff-bridge";
 import { Toaster } from "@/components/ui/sonner";
 import { DevChatMount } from "@/components/chat/dev-chat-mount";
 
@@ -129,8 +130,10 @@ export default function RootLayout({
           <LanguageProvider>
             <ApolloWrapper>
               <UserProvider>
-                {children}
-                <DevChatMount />
+                <PayoffBridgeProvider>
+                  {children}
+                  <DevChatMount />
+                </PayoffBridgeProvider>
               </UserProvider>
             </ApolloWrapper>
             <Toaster />

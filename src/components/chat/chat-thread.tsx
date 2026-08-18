@@ -27,6 +27,7 @@ import { ChatMarkdown } from "./chat-markdown";
 import { TOOL_UI, parseEnvelope, ToolInspector } from "./tool-ui";
 import { DelegatePersonaCard, DelegateParallelPersonaCard } from "./tool-ui/delegate-persona-card";
 import { ModelSelector } from "./model-selector";
+import { usePayoffBridge } from "@/hooks/use-payoff-bridge";
 import { cn } from "@/lib/utils";
 
 const AGENT_API_URL = process.env.NEXT_PUBLIC_AGENT_API_URL ?? "http://localhost:8000";
@@ -218,6 +219,29 @@ export function ChatThread() {
 
   const agent = useMemo(() => new HttpAgent({ url: agentUrl }), [agentUrl]);
   const runtime = useAgUiRuntime({ agent });
+
+  // build_strategy's result also arrives as AG-UI shared state (see ag_ui_mapper.py), independent
+  // of the StrategyLegsCard tool-UI rendering below — this is what lets the Payoff Builder, a
+  // completely separate React subtree, offer to load it. An independent subscriber on the same
+  // `agent` object useAgUiRuntime already uses above, not a competing one.
+  const { suggestLegs } = usePayoffBridge();
+  useEffect(() => {
+    const { unsubscribe } = agent.subscribe({
+      onStateSnapshotEvent: ({ event }) => {
+        const payoffBuilder = (event.snapshot as any)?.payoffBuilder;
+        if (payoffBuilder?.legs) {
+          suggestLegs({
+            legs: payoffBuilder.legs,
+            presetId: payoffBuilder.presetId,
+            expiration: payoffBuilder.expiration,
+            dte: payoffBuilder.dte,
+            backtested: payoffBuilder.backtested,
+          });
+        }
+      },
+    });
+    return unsubscribe;
+  }, [agent, suggestLegs]);
 
   const configValue = useMemo(
     () => ({

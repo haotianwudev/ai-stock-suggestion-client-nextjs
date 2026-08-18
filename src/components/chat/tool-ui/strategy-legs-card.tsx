@@ -6,8 +6,10 @@
 // is zero-conversion, not a reimplementation of the payoff math.
 
 import { useMemo } from "react";
+import Link from "next/link";
 import { Line, LineChart, ResponsiveContainer, XAxis, YAxis, Tooltip, ReferenceLine, CartesianGrid } from "recharts";
 import { legsPnL, findBreakevens, type OptionLeg } from "@/lib/options/payoff";
+import { usePayoffBridge } from "@/hooks/use-payoff-bridge";
 import { cn } from "@/lib/utils";
 
 interface StrategyLegsUi {
@@ -30,6 +32,7 @@ interface StrategyLegsUi {
 
 export function StrategyLegsCard({ ui }: { ui: StrategyLegsUi }) {
   const { legs, metrics, spot, preset_id, expiration, dte, backtested } = ui;
+  const { hasTarget } = usePayoffBridge();
 
   const chartData = useMemo(() => {
     const lo = spot * 0.85;
@@ -113,6 +116,15 @@ export function StrategyLegsCard({ ui }: { ui: StrategyLegsUi }) {
         <Metric label="POP" value={`${(metrics.probability_of_profit * 100).toFixed(0)}%`} />
         <Metric label="breakevens" value={breakevens.map((b) => b.toFixed(0)).join(" / ")} span />
       </div>
+
+      {!hasTarget && (
+        <div className="mt-3 pt-2 border-t border-gray-100 dark:border-gray-800 text-[11px]">
+          <Link href="/option/viewer" className="text-[#A8672E] dark:text-[#D08F52] hover:underline">
+            Open the SPX Payoff Builder →
+          </Link>{" "}
+          <span className="text-gray-400 dark:text-gray-500">to review this position</span>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshCw, ChevronDown, Settings2, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 import { useUser } from '@/hooks/use-user';
@@ -12,6 +12,7 @@ import { OptionLeg, legsPnL, netPremium, findBreakevens } from '@/lib/options/pa
 import { getChainSnapshot, getLiveChainSnapshot } from '@/lib/options/chain-provider';
 import { nearestExpiration } from '@/lib/options/select-default-legs';
 import { STRATEGY_PRESETS, buildPresetLegs } from '@/lib/options/presets';
+import { usePayoffBridge } from '@/hooks/use-payoff-bridge';
 import {
     SPX_MULTIPLIER, SPX_DEFAULT_RATE, SPX_DEFAULT_DIV_YIELD,
     solveImpliedVol, positionValueAt, netGreeks, probabilityOfProfit, impliedPriceRange, impliedBoundaryPrice, PricedLeg
@@ -163,6 +164,33 @@ export const SpxPayoffBuilder = ({ initialPresetId = 'iron_condor', lockPreset =
         const c = nearestByStrike(contractsFor(chain, type), snapshot.underlyingPrice);
         setLegs(prev => [...prev, { _id: legIdCounter++, type, side: 'long', strike: c.strike, premium: c.mid }]);
     };
+
+    // Sophie Agent chat integration — see docs/SOPHIE_AGENT.md's option-viewer integration seam
+    // and src/hooks/use-payoff-bridge.tsx. build_strategy's legs arrive via AG-UI shared state
+    // (chat-thread.tsx's agent.subscribe) and land here as a confirm-banner suggestion, never a
+    // silent overwrite — these are potentially-tradeable positions.
+    const { pendingSuggestion, applySuggestion, dismissSuggestion, registerTarget } = usePayoffBridge();
+
+    const applyAgentLegs = useCallback((newLegs: OptionLeg[], meta: { presetId: string; expiration: string; dte: number }) => {
+        if (!snapshot) return;
+        const targetChain = snapshot.expirations.find(e => e.expiration === meta.expiration)
+            ?? nearestExpiration(snapshot.expirations, meta.dte);
+        const remapped = newLegs.map(leg => {
+            if (leg.type === 'stock') return leg;
+            const nearest = nearestByStrike(contractsFor(targetChain, leg.type), leg.strike);
+            return { ...leg, strike: nearest.strike, premium: nearest.mid };
+        });
+        prevPresetIdRef.current = meta.presetId; // pre-empt the presetId-changed rebuild effect above
+        if (!lockPreset) setPresetId(meta.presetId);
+        setExpiration(targetChain.expiration);
+        setLegs(withIds(remapped));
+        setDirty(true);
+    }, [snapshot, lockPreset]);
+
+    useEffect(() => {
+        registerTarget({ lockedPresetId: lockPreset ? presetId : null, apply: applyAgentLegs });
+        return () => registerTarget(null);
+    }, [registerTarget, lockPreset, presetId, applyAgentLegs]);
 
     const T = chain ? chain.dte / 365 : 0;
     const r = ratePct / 100;
@@ -325,6 +353,37 @@ export const SpxPayoffBuilder = ({ initialPresetId = 'iron_condor', lockPreset =
 
     return (
         <div className="space-y-4">
+            {/* Sophie Agent suggestion banner */}
+            {pendingSuggestion && (
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-[#A8672E]/30 bg-[#A8672E]/10 dark:bg-[#D08F52]/10 px-3 py-2 text-xs">
+                    <span>
+                        Sophie suggested <strong>{pendingSuggestion.presetId.replace(/_/g, ' ')}</strong>
+                        {pendingSuggestion.backtested && (
+                            <span className="ml-1.5 text-[10px] font-medium px-1.5 py-0.5 rounded-full bg-[#A8672E]/20 text-[#A8672E] dark:bg-[#D08F52]/20 dark:text-[#D08F52]">
+                                backtested
+                            </span>
+                        )}
+                        {' '}({pendingSuggestion.legs.length} legs)
+                    </span>
+                    <div className="flex gap-2 flex-shrink-0">
+                        <button onClick={dismissSuggestion} className="px-2 py-1 rounded text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+                            Dismiss
+                        </button>
+                        <button
+                            onClick={() => {
+                                const result = applySuggestion();
+                                if (result === 'preset-locked') {
+                                    toast.error(`This page is locked to its own strategy — try ${pendingSuggestion.presetId.replace(/_/g, ' ')} in the unlocked SPX Payoff Builder instead.`);
+                                }
+                            }}
+                            className="px-2 py-1 rounded bg-[#A8672E] text-white dark:bg-[#D08F52] dark:text-[#14171B] font-medium"
+                        >
+                            Apply
+                        </button>
+                    </div>
+                </div>
+            )}
+
             {/* Source toggle */}
             <div className="flex flex-wrap items-center gap-3">
                 <div className="inline-flex rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-100/80 dark:bg-gray-800/80 p-0.5 text-xs">
