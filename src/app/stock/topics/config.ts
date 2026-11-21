@@ -260,6 +260,10 @@ export const topicsConfig: Record<string, TopicConfig> = {
           text: "Anthropic IPO & NVDA Selloff (Nov 2026)",
           articleSlug: "wall-street-nov-19-drawdown-anthropic-ipo-nvidia",
         },
+        {
+          text: "Market Rout: Drivers & Odds (Nov 2026)",
+          articleSlug: "november-2026-market-rout-drivers-economy-recovery-odds",
+        },
       ]
     }
   },

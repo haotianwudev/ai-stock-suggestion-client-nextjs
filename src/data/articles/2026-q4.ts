@@ -13,6 +13,17 @@ export const articles2026Q4: Article[] = [
     labels: [ArticleLabel.QUANT, ArticleLabel.GEN_AI],
   },
   {
+    title: "The November 2026 Market Rout: Hidden Drivers, Real-Economy Reality, and Recovery Odds",
+    description: "Friday's -3.70% S&P 500 liquidation pulled the index 11.62% off its peak and erased nearly $6 trillion in five sessions. Unpack five hidden drivers, why the real economy isn't in recession yet, and why a U-shaped recovery leads at 50% odds.",
+    slug: "november-2026-market-rout-drivers-economy-recovery-odds",
+    date: "November 21, 2026",
+    imageUrl: "https://i.imgur.com/QSoFELd.jpeg",
+    infographicUrl: "https://i.imgur.com/QSoFELd.jpeg",
+    deepResearch: true,
+    googleDoc: "https://docs.google.com/document/d/e/2PACX-1vSHWERLGhrbRQFh5tJm0Srizyktckyvh2MDQGF1OiXeBRm9o0RXuda7jQwoP_judwGFfyvUFe0vvVkJ/pub",
+    labels: [ArticleLabel.MACRO, ArticleLabel.STOCK_ANALYSIS, ArticleLabel.QUANT],
+  },
+  {
     title: "Wall Street's November 19 Drawdown: Anthropic's Record IPO, Nvidia's Earnings Paradox, and the Road Ahead",
     description: "An early tech-led rally collapsed into a cross-asset liquidation as stagflation signals, a hawkish Fed, and Anthropic's record $107.3B IPO collided with Nvidia's earnings paradox, leaving the S&P 500 just 0.60% above its 7,133 CTA floor.",
     slug: "wall-street-nov-19-drawdown-anthropic-ipo-nvidia",

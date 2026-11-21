@@ -25,6 +25,27 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "macro/nov-2026-market-rout",
+    title: "Market Rout: Drivers & Odds (Nov 2026)",
+    articleSlug: "november-2026-market-rout-drivers-economy-recovery-odds",
+    date: "2026-11-21",
+    labels: [ArticleLabel.MACRO, ArticleLabel.STOCK_ANALYSIS, ArticleLabel.QUANT],
+    topics: [
+      "market rout",
+      "nvidia sec probe",
+      "ai debt wall",
+      "circular financing",
+      "short gamma",
+      "vix backwardation",
+      "volatility targeting",
+      "equity risk premium",
+      "fed put",
+      "recovery probabilities",
+    ],
+    summary:
+      "Synthesis of the November 20, 2026 market rout (S&P 500 -3.70% to 6,910.39, -11.62% off peak; NDX -19.84%; VIX 35.89, 1.160x VIX/VIX3M): five hidden drivers beyond Anthropic's IPO and Nvidia's beat, six real-economy pillars showing Stage 1 deleveraging rather than recession (3.4% GDP, 203K claims, 352 bps HY OAS vs. 1,361 bps CCC), valuation/positioning diagnostics, historical analogs, 50% U-shaped base-case recovery odds, and a five-part investor playbook.",
+  },
+  {
     path: "macro/nov-19-2026-market-drawdown",
     title: "Nov 19 Drawdown: ANT IPO & NVDA (Nov 2026)",
     articleSlug: "wall-street-nov-19-drawdown-anthropic-ipo-nvidia",
