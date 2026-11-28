@@ -25,3 +25,12 @@ export const articles = postprocessArticles(
     slug: article.slug || generateSlugFromTitle(article.title)
   }))
 );
+
+// Series pages whose lessons have their own cards (see Article.seriesSlug).
+const seriesHubSlugs = new Set(articles.map((a) => a.seriesSlug).filter(Boolean));
+
+/** False for a series page's own entry: its per-lesson cards represent it in listings. */
+export function isListedArticle(article: Article): boolean {
+  return !seriesHubSlugs.has(article.slug);
+}
+

@@ -90,7 +90,7 @@ export function getArticleUrl(article: Article, baseUrl: string = SITE_URL): str
     return article.youtubeUrl;
   }
   // For regular articles, link to the article page
-  return `${baseUrl}/articles/${article.slug}`;
+  return `${baseUrl}/articles/${article.seriesSlug ?? article.slug}`;
 }
 
 // Look up a single article by slug — shared by the study-guide/topic-media resolvers below

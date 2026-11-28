@@ -645,7 +645,8 @@ export function ArticleFrame({
   const findAdjacentArticle = (step: 1 | -1) => {
     for (let i = currentIndex + step; i >= 0 && i < articles.length; i += step) {
       const candidate = articles[i];
-      if (!candidate.isVideo && !candidate.noSummary) return candidate;
+      // Series lesson cards have no page of their own (they link to the series page).
+      if (!candidate.isVideo && !candidate.noSummary && !candidate.seriesSlug) return candidate;
     }
     return undefined;
   };

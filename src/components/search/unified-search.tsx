@@ -96,7 +96,7 @@ export function UnifiedSearch({ onResultsChange }: UnifiedSearchProps) {
       if (article.slug) {
         searchResults.push({
           title: article.title,
-          slug: article.slug,
+          slug: article.seriesSlug ?? article.slug,
           description: article.description || '',
           type: 'article'
         });

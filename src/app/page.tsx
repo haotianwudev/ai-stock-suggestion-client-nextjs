@@ -11,7 +11,7 @@ import Image from "next/image";
 import { ArticleCard } from "@/components/articles/article-card";
 import { ArticleFilter, getFilteredArticles, getAllLabels } from "@/components/articles/article-filter";
 import { SlotKicker } from "@/components/articles/article-frame";
-import { articles } from "@/data/articles";
+import { articles, isListedArticle } from "@/data/articles";
 import { useUser } from "@/hooks/use-user";
 import { useLanguage } from "@/hooks/use-language";
 import { useBookmarks } from "@/hooks/use-bookmarks";
@@ -205,7 +205,7 @@ export default function Home() {
   };
 
   const nonPinnedFilteredArticles = getFilteredArticles(articles, searchText, selectedLabels, bookmarkedSlugs, bookmarkedOnly)
-    .filter(article => !article.pinned && (canViewPremium || !article.premiumContent));
+    .filter(article => isListedArticle(article) && !article.pinned && (canViewPremium || !article.premiumContent));
   const displayedCount = showAllArticles ? nonPinnedFilteredArticles.length : Math.min(12, nonPinnedFilteredArticles.length);
   const displayedArticles = nonPinnedFilteredArticles.slice(0, displayedCount);
 
@@ -411,6 +411,7 @@ export default function Home() {
                   options={pinnedArticle.options}
                   noSummary={pinnedArticle.noSummary}
                   podcastUrl={pinnedArticle.podcastUrl}
+                  seriesSlug={pinnedArticle.seriesSlug}
                   websiteUrl={pinnedArticle.websiteUrl}
                 />
               </div>
@@ -436,6 +437,7 @@ export default function Home() {
                   options={article.options}
                   noSummary={article.noSummary}
                   podcastUrl={article.podcastUrl}
+                  seriesSlug={article.seriesSlug}
                   websiteUrl={article.websiteUrl}
                 />
               ))}

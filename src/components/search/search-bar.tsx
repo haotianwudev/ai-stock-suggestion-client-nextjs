@@ -94,7 +94,7 @@ export function SearchBar() {
       if (article.slug) {
         searchResults.push({
           title: article.title,
-          slug: article.slug,
+          slug: article.seriesSlug ?? article.slug,
           description: article.description || '',
           imageUrl: article.imageUrl,
           youtubeUrl: article.youtubeUrl,

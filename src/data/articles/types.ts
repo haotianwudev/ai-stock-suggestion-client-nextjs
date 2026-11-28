@@ -34,6 +34,13 @@ export interface Article {
   noSummary?: boolean;
   podcastUrl?: string;
   labels?: ArticleLabel[]; // Array of predefined labels for filtering
+  /**
+   * Set on a lesson card of a book video series: the slug of the series page every lesson
+   * links to. The entry's own slug has no page; it only keys the card (and bookmarks).
+   * The series page's own registry entry is hidden from article listings (see
+   * isListedArticle), since its lessons stand in for it there.
+   */
+  seriesSlug?: string;
 }
 
 // Helper function to generate slug from title
