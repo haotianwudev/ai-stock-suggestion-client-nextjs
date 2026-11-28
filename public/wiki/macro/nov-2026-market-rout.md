@@ -123,3 +123,4 @@ Recovery speed depends less on drawdown depth than on whether the Fed pivots to 
 
 - [The November 2026 Market Rout: Hidden Drivers, Real-Economy Reality, and Recovery Odds](/articles/november-2026-market-rout-drivers-economy-recovery-odds)
 - [Full Research Paper](https://docs.google.com/document/d/e/2PACX-1vSHWERLGhrbRQFh5tJm0Srizyktckyvh2MDQGF1OiXeBRm9o0RXuda7jQwoP_judwGFfyvUFe0vvVkJ/pub)
+- [Watch on YouTube](https://youtu.be/lmiMBHne2mg)

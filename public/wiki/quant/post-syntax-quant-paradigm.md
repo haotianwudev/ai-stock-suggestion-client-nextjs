@@ -154,3 +154,4 @@ All AI-generated code is treated as untrusted external user input and must pass 
 
 - [The Post-Syntax Quantitative Paradigm: Role Evolution, Adversarial Verification, and Governance When AI Surpasses Human Coding](/articles/post-syntax-quant-paradigm-adversarial-verification)
 - [Full Research Paper](https://docs.google.com/document/d/e/2PACX-1vRaC1_qx-O3O0B6dJwTmPEWDOLRCExhgpoar4HllMFExgmMtH7clSLCDvIjxDboddEk7X-2n2wipYAp/pub)
+- [Watch on YouTube](https://youtu.be/NxhDXcShTIQ)
