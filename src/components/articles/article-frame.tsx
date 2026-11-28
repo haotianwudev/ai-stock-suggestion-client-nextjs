@@ -39,6 +39,8 @@ interface ArticleFrameProps {
    * forces one to the top of the page. */
   children: React.ReactNode;
   hideWikiTab?: boolean;
+  /** Hide the side-panel Watch card when the body embeds its own player (e.g. a multi-video series page). */
+  hideVideoCard?: boolean;
   hideComments?: boolean;
   titleOverride?: string;
   descriptionOverride?: string;
@@ -624,6 +626,7 @@ export function ArticleFrame({
   slug,
   children,
   hideWikiTab = false,
+  hideVideoCard = false,
   hideComments = false,
   titleOverride,
   descriptionOverride,
@@ -757,7 +760,7 @@ export function ArticleFrame({
                   <ArticleNavLinks previousArticle={previousArticle} nextArticle={nextArticle} />
                   {hasTopics && <TopicsCard links={topicLinks} />}
                   {hasStrategies && <StrategiesCard links={strategyLinks} />}
-                  {hasVideo && (
+                  {hasVideo && !hideVideoCard && (
                     <VideoCard
                       youtubeUrl={currentArticle.youtubeUrl!}
                       bilibiliUrl={currentArticle.bilibiliUrl}

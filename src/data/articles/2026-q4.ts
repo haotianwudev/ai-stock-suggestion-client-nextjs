@@ -2,6 +2,17 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2026Q4: Article[] = [
   {
+    title: "Advanced Portfolio Management: A 10-Lesson Video Series on Paleologo's Quant Guide",
+    description: "Paleologo's Advanced Portfolio Management in ten short lessons: split alpha from beta, size your ideas, hedge factor risk and survive drawdowns.",
+    slug: "advanced-portfolio-management-video-series",
+    date: "November 27, 2026",
+    imageUrl: "https://img.youtube.com/vi/r2EMjylPTwQ/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/r2EMjylPTwQ",
+    bilibiliUrl: "https://www.bilibili.com/video/BV14fyozNEbo/",
+    bilibiliTitle: "量化入门 高级投资组合管理(APM) 第一课",
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
     title: "The Post-Syntax Quantitative Paradigm: Role Evolution, Adversarial Verification, and Governance When AI Surpasses Human Coding",
     description: "When AI writes syntax faster than humans, quant survival shifts to specification-driven development, the six-tier verification ladder, and SR 26-2 governance.",
     slug: "post-syntax-quant-paradigm-adversarial-verification",
@@ -70,6 +81,18 @@ export const articles2026Q4: Article[] = [
     bilibiliUrl: "https://www.bilibili.com/video/BV1StsE6AEfB/",
     bilibiliTitle: "Quant Manager最重要的技能：有效沟通",
     labels: [ArticleLabel.QUANT],
+  },
+  {
+    title: "Taleb's Dynamic Hedging: A 21-Lesson Video Series on Managing Vanilla and Exotic Options",
+    description: "Taleb's trader's bible in 21 short lessons: why Black-Scholes breaks on the trading floor, how the Greeks really behave, and how to hedge exotics.",
+    slug: "dynamic-hedging-taleb-video-series",
+    date: "November 11, 2026",
+    imageUrl: "https://img.youtube.com/vi/_lHVMoa9wAs/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/_lHVMoa9wAs",
+    bilibiliUrl: "https://www.bilibili.com/video/BV1nyWY6RE4G/",
+    bilibiliTitle: "Quant必读Dynamic Hedging by Taleb 第2课",
+    options: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
   },
   {
     title: "The Quantitative Architecture of Credit Card Profitability: Cross-Subsidization, Stochastic Risk Modeling, and Consumer Arbitrage",

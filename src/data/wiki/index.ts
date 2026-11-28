@@ -25,6 +25,48 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "option-strategy/dynamic-hedging-taleb",
+    title: "Taleb's Dynamic Hedging (Book Series)",
+    articleSlug: "dynamic-hedging-taleb-video-series",
+    date: "2026-11-11",
+    labels: [ArticleLabel.OPTIONS, ArticleLabel.QUANT, ArticleLabel.BOOK],
+    topics: [
+      "dynamic hedging",
+      "greeks",
+      "gamma",
+      "vega",
+      "exotic options",
+      "barrier options",
+      "binary options",
+      "liquidity holes",
+      "market making",
+      "book summary",
+    ],
+    summary:
+      "Twenty-one-lesson video walkthrough of Taleb's Dynamic Hedging: why Black-Scholes breaks on the trading floor, market vs residual risks, how delta, gamma, vega and theta really behave, and hedging binaries, barriers and other exotics.",
+  },
+  {
+    path: "quant/advanced-portfolio-management",
+    title: "Advanced Portfolio Management (Book Series)",
+    articleSlug: "advanced-portfolio-management-video-series",
+    date: "2026-11-27",
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+    topics: [
+      "portfolio construction",
+      "alpha vs beta",
+      "risk models",
+      "factor models",
+      "position sizing",
+      "hedging",
+      "performance attribution",
+      "stop-loss",
+      "leverage",
+      "book summary",
+    ],
+    summary:
+      "Ten-lesson video walkthrough of Paleologo's Advanced Portfolio Management: separating alpha from beta, risk as a right triangle, diversification, factor models, proportional sizing, factor-risk limits, attribution, stop-losses and sustainable leverage.",
+  },
+  {
     path: "macro/nov-2026-market-rout",
     title: "Market Rout: Drivers & Odds (Nov 2026)",
     articleSlug: "november-2026-market-rout-drivers-economy-recovery-odds",
