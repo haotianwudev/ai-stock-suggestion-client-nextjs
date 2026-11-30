@@ -33,10 +33,12 @@ const LESSONS: SeriesLesson[] = [
   },
   {
     n: 3,
-    title: 'What Makes an Option Exotic',
+    title: 'The Generalized Option',
     chapters: 'Ch 2',
     minutes: '7:22',
     focus: 'Vanilla vs exotic is about familiarity; homogeneity, deferred-strike options, and soft vs hard path dependence.',
+    youtubeUrl: 'https://youtu.be/D0RbgTq00yg',
+    bilibiliUrl: 'https://www.bilibili.com/video/BV1Xw1KzNEL8/',
   },
   {
     n: 4,
@@ -44,6 +46,8 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch 3',
     minutes: '13:22',
     focus: 'Locals, paper and arbs; the trader’s option; immediacy and negative autocorrelation; adverse selection; the ArcSine law.',
+    youtubeUrl: 'https://youtu.be/amW4bf_CSyw',
+    bilibiliUrl: 'https://www.bilibili.com/video/BV1uw1mzjECF/',
   },
   {
     n: 5,

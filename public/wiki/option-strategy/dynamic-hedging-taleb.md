@@ -81,3 +81,5 @@ $$
 - [Taleb's Dynamic Hedging: A 21-Lesson Video Series on Managing Vanilla and Exotic Options](/articles/dynamic-hedging-taleb-video-series)
 - [Watch Lesson 1 on YouTube](https://youtu.be/hL26FU_LZt4)
 - [Watch Lesson 2 on YouTube](https://youtu.be/_lHVMoa9wAs)
+- [Watch Lesson 3 on YouTube](https://youtu.be/D0RbgTq00yg)
+- [Watch Lesson 4 on YouTube](https://youtu.be/amW4bf_CSyw)
