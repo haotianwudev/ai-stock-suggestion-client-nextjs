@@ -18,6 +18,7 @@ import { useBookmarks } from "@/hooks/use-bookmarks";
 import { canAccessPremiumContent } from "@/lib/tiers";
 import { InstallAppButton } from "@/components/ui/install-app-button";
 import { SectionBoundary } from "@/components/shared/section-boundary";
+import { AuthDialog } from "@/components/auth/auth-dialog";
 
 // Lazy load heavy components
 const DynamicApolloComponents = lazy(() => import("@/components/stock/apollo-stock-data"));
@@ -44,7 +45,8 @@ export default function Home() {
   const [showStockData, setShowStockData] = useState(false);
   const [rssCopied, setRssCopied] = useState(false);
 
-  const { profile } = useUser();
+  const { user, profile } = useUser();
+  const [authOpen, setAuthOpen] = useState(false);
   const { bookmarkedSlugs } = useBookmarks();
   const { t } = useLanguage();
   const canViewPremium = canAccessPremiumContent(profile?.tier ?? 1);
@@ -207,7 +209,10 @@ export default function Home() {
 
   const nonPinnedFilteredArticles = getFilteredArticles(articles, searchText, selectedLabels, bookmarkedSlugs, bookmarkedOnly)
     .filter(article => isListedArticle(article) && !article.pinned && (canViewPremium || !article.premiumContent));
-  const displayedCount = showAllArticles ? nonPinnedFilteredArticles.length : Math.min(12, nonPinnedFilteredArticles.length);
+  // Signed-out visitors browse the 12 newest matches here; the full back catalogue
+  // in this list is a reason to register. Article pages themselves stay public
+  // (search engines, shared links, sitemap, topic pages and the wiki reach them).
+  const displayedCount = showAllArticles && user ? nonPinnedFilteredArticles.length : Math.min(12, nonPinnedFilteredArticles.length);
   const displayedArticles = nonPinnedFilteredArticles.slice(0, displayedCount);
 
   return (
@@ -464,14 +469,25 @@ export default function Home() {
             </p>
             {nonPinnedFilteredArticles.length > 12 && (
               <button
-                onClick={() => setShowAllArticles(!showAllArticles)}
+                onClick={() => {
+                  // Signed out: remember the intent so the list expands right after sign-in.
+                  if (!user) {
+                    setShowAllArticles(true);
+                    setAuthOpen(true);
+                    return;
+                  }
+                  setShowAllArticles(!showAllArticles);
+                }}
                 className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:bg-gray-50 dark:hover:bg-gray-800 hover:border-[#A8672E]/40 dark:hover:border-[#D08F52]/40 text-slate-800 dark:text-slate-200 hover:text-[#A8672E] dark:hover:text-[#D08F52] font-semibold text-sm shadow-xs transition-colors"
               >
-                {showAllArticles
-                  ? t("homepage.showLess")
-                  : t("homepage.showAllArticlesButton", { count: nonPinnedFilteredArticles.length })}
+                {!user
+                  ? t("homepage.signInToSeeAllArticles", { count: nonPinnedFilteredArticles.length })
+                  : showAllArticles
+                    ? t("homepage.showLess")
+                    : t("homepage.showAllArticlesButton", { count: nonPinnedFilteredArticles.length })}
               </button>
             )}
+            <AuthDialog open={authOpen} onOpenChange={setAuthOpen} />
             {nonPinnedFilteredArticles.length === 0 && (
               <div className="text-center py-12">
                 <p className="text-lg text-slate-600 dark:text-slate-400">{t("homepage.noArticlesFound")}</p>
