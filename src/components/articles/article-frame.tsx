@@ -16,6 +16,7 @@ import { stripFrontmatter, wikiPathToPublicFile, wikiPathToRoute } from "@/lib/w
 import { getWikiEntryForArticle, type WikiEntry } from "@/data/wiki";
 import { WikiMarkdown } from "@/components/wiki/wiki-markdown";
 import { CommentSection } from "@/components/comments/comment-section";
+import { SectionBoundary } from "@/components/shared/section-boundary";
 import { ArticleTitleSwitcher } from "@/components/articles/article-title-switcher";
 import { YoutubeSubscribeGate } from "@/components/articles/youtube-subscribe-gate";
 import { getTopicsForArticle, getStrategiesForArticle, type TopicLink } from "@/lib/topic-links";
@@ -783,7 +784,7 @@ export function ArticleFrame({
 
         {!hideComments && (
           <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <CommentSection contentSlug={currentArticle.slug || slug} title={title} />
+            <SectionBoundary name="Comments"><CommentSection contentSlug={currentArticle.slug || slug} title={title} /></SectionBoundary>
           </div>
         )}
 

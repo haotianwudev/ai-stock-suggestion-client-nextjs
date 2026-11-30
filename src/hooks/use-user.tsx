@@ -24,6 +24,10 @@ interface UserContextValue {
   user: SupabaseUser | null;
   profile: Profile | null;
   loading: boolean;
+  /** Signed in, but the GraphQL server couldn't return the profile (outage).
+   *  `profile` then holds safe defaults (tier 1); gates use this to avoid
+   *  locking readers out because of a backend problem. */
+  profileUnavailable: boolean;
   signOut: () => Promise<void>;
   refetchProfile: () => void;
 }
@@ -68,7 +72,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
 
   // `profiles` (display name + avatar) is the editable source of truth;
   // Google's OAuth metadata is only a placeholder until that query resolves.
-  const { data, loading: profileLoading, refetch } = useQuery<{ me: MeResult | null }>(ME, {
+  const { data, loading: profileLoading, error: profileError, refetch } = useQuery<{ me: MeResult | null }>(ME, {
     skip: !user,
     fetchPolicy: "cache-and-network",
   });
@@ -102,6 +106,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     user,
     profile,
     loading: authLoading || (!!user && profileLoading && !data),
+    profileUnavailable: !!user && !profileLoading && !data?.me && !!profileError,
     signOut,
     refetchProfile: refetch,
   };

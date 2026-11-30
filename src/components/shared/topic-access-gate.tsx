@@ -86,7 +86,7 @@ export function TopicAccessGate({
   strictTierOnly?: boolean;
   children: React.ReactNode;
 }) {
-  const { user, profile, loading } = useUser();
+  const { user, profile, loading, profileUnavailable } = useUser();
   const unlocked = useTopicUnlocked();
   const [setYoutubeSubscribed, { loading: confirming }] = useMutation<{
     setYoutubeSubscribed: MeResult;
@@ -100,6 +100,10 @@ export function TopicAccessGate({
     ? tier >= MIN_PREMIUM_TIER
     : canAccessTopicContentByTier(tier) || (!!user && !!profile?.youtubeSubscribed);
   if (hasAccess || (!strictTierOnly && unlocked)) return <>{children}</>;
+  // Backend outage: the soft (subscribe-to-unlock) gate fails open for signed-in
+  // readers rather than demoting them to tier 1. The strict premium gate stays
+  // closed, since it guards paid-tier content.
+  if (!strictTierOnly && profileUnavailable) return <>{children}</>;
 
   // Blur ramps in starting ~1/3 of the way down instead of covering the content from
   // the very top, so readers get a real, readable lead-in before hitting the gate.

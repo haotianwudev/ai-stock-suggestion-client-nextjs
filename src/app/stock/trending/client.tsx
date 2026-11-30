@@ -11,7 +11,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ApolloClient, InMemoryCache, HttpLink, from, gql } from "@apollo/client";
 import { onError } from "@apollo/client/link/error";
-import { getGraphQLUri } from "@/lib/apollo/gql-config";
+import { getGraphQLUri, fetchWithTimeout } from "@/lib/apollo/gql-config";
 import { StockCard, StockCardSkeleton } from "@/components/stock/stock-card";
 import { FullScreenImageViewer } from "@/components/ui/full-screen-image-viewer";
 import { StockAnalysisContent } from "../topics/stock-analysis";
@@ -106,6 +106,7 @@ const createApolloClient = () => {
   });
 
   const httpLink = new HttpLink({
+    fetch: fetchWithTimeout,
     uri: graphqlUri,
   });
 

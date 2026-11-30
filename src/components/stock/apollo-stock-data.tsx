@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { ApolloClient, InMemoryCache, HttpLink, from, gql } from "@apollo/client";
 import { onError } from "@apollo/client/link/error";
-import { getGraphQLUri } from "@/lib/apollo/gql-config";
+import { getGraphQLUri, fetchWithTimeout } from "@/lib/apollo/gql-config";
 import { StockCard, StockCardSkeleton } from "@/components/stock/stock-card";
 import { InfoIcon } from "lucide-react";
 
@@ -91,6 +91,7 @@ const createApolloClient = () => {
   });
 
   const httpLink = new HttpLink({
+    fetch: fetchWithTimeout,
     uri: graphqlUri,
   });
 

@@ -34,3 +34,17 @@ export function getGraphQLUri(): string {
   
   return uri;
 }
+
+const GRAPHQL_REQUEST_TIMEOUT_MS = 10000;
+
+/**
+ * `fetch` for every Apollo HttpLink: aborts a GraphQL request that hangs (the
+ * server cold-starting or down) so loading states end and each widget falls
+ * back on its own instead of spinning forever. Keeps a caller's own abort
+ * signal working too.
+ */
+export function fetchWithTimeout(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const timeout = AbortSignal.timeout(GRAPHQL_REQUEST_TIMEOUT_MS);
+  const signal = init?.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
+  return fetch(input, { ...init, signal });
+}

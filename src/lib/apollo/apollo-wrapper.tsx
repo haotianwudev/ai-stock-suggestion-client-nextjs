@@ -4,9 +4,21 @@ import { ApolloClient, ApolloProvider, InMemoryCache, HttpLink, from } from "@ap
 import { onError } from "@apollo/client/link/error";
 import { setContext } from "@apollo/client/link/context";
 import { useMemo } from "react";
-import { getGraphQLUri } from "./gql-config";
+import { toast } from "sonner";
+import { getGraphQLUri, fetchWithTimeout } from "./gql-config";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+
+// One notice per page load, not one per failed widget.
+let degradedNoticeShown = false;
+function showDegradedNotice() {
+  if (degradedNoticeShown || typeof window === "undefined") return;
+  degradedNoticeShown = true;
+  toast.warning(
+    "Some live data (market data, forum, likes) is temporarily unavailable. Articles and sign-in still work.",
+    { duration: 8000 }
+  );
+}
 
 export function ApolloWrapper({ children }: { children: React.ReactNode }) {
   const client = useMemo(() => {
@@ -31,9 +43,11 @@ export function ApolloWrapper({ children }: { children: React.ReactNode }) {
       if (networkError) {
         console.error(`[Network error]: ${networkError}`);
         
-        // Handle specific network errors
-        if (networkError.message.includes('fetch')) {
-          console.error('Network fetch error - check connectivity');
+        // Unreachable, timed out, or a 5xx from the GraphQL server: tell the
+        // reader once that only live features are affected.
+        const status = (networkError as { statusCode?: number }).statusCode;
+        if (status === undefined || status >= 500) {
+          showDegradedNotice();
         }
       }
     });
@@ -44,10 +58,7 @@ export function ApolloWrapper({ children }: { children: React.ReactNode }) {
         'Content-Type': 'application/json',
         'Accept': 'application/json'
       },
-      // Add request timeout
-      fetchOptions: {
-        timeout: 10000, // 10 seconds
-      },
+      fetch: fetchWithTimeout,
     });
 
     // Attaches the current Supabase session's access token, if any, so

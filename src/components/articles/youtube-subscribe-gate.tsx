@@ -49,7 +49,7 @@ export function YoutubeSubscribeGate({
   videoUrl: string;
   children: React.ReactNode;
 }) {
-  const { user, profile, loading } = useUser();
+  const { user, profile, loading, profileUnavailable } = useUser();
   const { t } = useLanguage();
   const [unlocked, setUnlocked] = useState(false);
   const [congrats, setCongrats] = useState<{ title: string; description: string } | null>(null);
@@ -57,7 +57,9 @@ export function YoutubeSubscribeGate({
     setYoutubeSubscribed: MeResult;
   }>(SET_YOUTUBE_SUBSCRIBED, { refetchQueries: [{ query: ME }] });
 
-  const showGate = !loading && !profile?.youtubeSubscribed && !unlocked;
+  // A backend outage must not lock a signed-in reader out of an article they
+  // may already have unlocked: fail open when their profile can't be loaded.
+  const showGate = !loading && !profileUnavailable && !profile?.youtubeSubscribed && !unlocked;
 
   const confirmSubscribed = async () => {
     try {

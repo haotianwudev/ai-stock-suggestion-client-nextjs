@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { articles } from "@/data/articles";
 import { ApolloClient, InMemoryCache, HttpLink, from, gql } from "@apollo/client";
 import { onError } from "@apollo/client/link/error";
-import { getGraphQLUri } from "@/lib/apollo/gql-config";
+import { getGraphQLUri, fetchWithTimeout } from "@/lib/apollo/gql-config";
 import { useUser } from "@/hooks/use-user";
 import { canAccessPremiumContent } from "@/lib/tiers";
 
@@ -52,6 +52,7 @@ const createApolloClient = () => {
   });
 
   const httpLink = new HttpLink({
+    fetch: fetchWithTimeout,
     uri: graphqlUri,
   });
 

@@ -17,6 +17,7 @@ import { useLanguage } from "@/hooks/use-language";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import { canAccessPremiumContent } from "@/lib/tiers";
 import { InstallAppButton } from "@/components/ui/install-app-button";
+import { SectionBoundary } from "@/components/shared/section-boundary";
 
 // Lazy load heavy components
 const DynamicApolloComponents = lazy(() => import("@/components/stock/apollo-stock-data"));
@@ -326,28 +327,38 @@ export default function Home() {
 
                 {/* Left side widgets: Latest Forum Discussion + Quant Trending */}
                 <div className="w-full space-y-2.5 pt-1">
-                  <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-24 shadow-xs" />}>
-                    <DynamicLatestForumWidget />
-                  </Suspense>
-                  <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-24 shadow-xs" />}>
-                    <DynamicTrendingWidget />
-                  </Suspense>
+                  <SectionBoundary name="LatestForumWidget">
+                    <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-24 shadow-xs" />}>
+                      <DynamicLatestForumWidget />
+                    </Suspense>
+                  </SectionBoundary>
+                  <SectionBoundary name="TrendingWidget">
+                    <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-24 shadow-xs" />}>
+                      <DynamicTrendingWidget />
+                    </Suspense>
+                  </SectionBoundary>
                 </div>
               </div>
 
               {/* Right: live product UI as the hero visual */}
               <div className="space-y-3 w-full">
-                <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-64 shadow-xs" />}>
-                  <DynamicClockWidget />
-                </Suspense>
-                <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-44 shadow-xs" />}>
-                  <DynamicOptionsWidget />
-                </Suspense>
+                <SectionBoundary name="ClockWidget">
+                  <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-64 shadow-xs" />}>
+                    <DynamicClockWidget />
+                  </Suspense>
+                </SectionBoundary>
+                <SectionBoundary name="OptionsWidget">
+                  <Suspense fallback={<div className="animate-pulse rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 h-44 shadow-xs" />}>
+                    <DynamicOptionsWidget />
+                  </Suspense>
+                </SectionBoundary>
                 <div className="hidden sm:block">
                   {showStockData ? (
-                    <Suspense fallback={<CompactStockSkeleton />}>
-                      <DynamicApolloComponents compact />
-                    </Suspense>
+                    <SectionBoundary name="ApolloComponents">
+                      <Suspense fallback={<CompactStockSkeleton />}>
+                        <DynamicApolloComponents compact />
+                      </Suspense>
+                    </SectionBoundary>
                   ) : (
                     <CompactStockSkeleton />
                   )}
