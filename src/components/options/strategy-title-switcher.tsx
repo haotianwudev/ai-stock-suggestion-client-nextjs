@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ChevronDown, TrendingUp } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { strategies, strategyIdToSlug } from "./strategy-config";

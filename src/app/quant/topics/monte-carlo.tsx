@@ -1,5 +1,5 @@
 import { Calculator, Dice5, Target, TrendingUp, Wallet, Landmark, Repeat, BarChart3, Shuffle, AlertTriangle, FlaskConical, Sigma } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { TopicConfig } from "./config";

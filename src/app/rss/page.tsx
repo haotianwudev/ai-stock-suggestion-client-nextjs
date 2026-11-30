@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from "@/components/ui/link";
 import { ArrowLeft, Rss, ExternalLink } from 'lucide-react';
 import { Header } from '@/components/layout/header';
 import { Disclaimer } from '@/components/ui/disclaimer';

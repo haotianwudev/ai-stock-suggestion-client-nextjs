@@ -11,7 +11,7 @@
 // WikiCard (article-frame.tsx) and chat-markdown.tsx's inline citation links already use
 // plain same-tab Link; this component now matches that convention instead of diverging from it.
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { BookOpen } from "lucide-react";
 
 interface WikiCitationUi {

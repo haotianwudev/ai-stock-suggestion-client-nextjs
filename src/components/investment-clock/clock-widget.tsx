@@ -1,7 +1,7 @@
 "use client";
 
 import { useQuery } from "@apollo/client";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { GET_INVESTMENT_CLOCK } from "@/lib/graphql/queries";
 import { InvestmentClockResult } from "@/lib/graphql/types";
 import { ClockFace } from "./clock-face";

@@ -2,7 +2,7 @@
 
 import { Header } from "@/components/layout/header";
 import { Disclaimer } from "@/components/ui/disclaimer";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ArrowLeft } from "lucide-react";
 
 export default function StockAnalysisAIAgentPromptExample() {

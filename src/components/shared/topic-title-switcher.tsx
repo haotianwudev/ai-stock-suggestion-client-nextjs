@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ChevronDown, GraduationCap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { topicsConfig as optionTopicsConfig } from "@/app/option/topics/config";

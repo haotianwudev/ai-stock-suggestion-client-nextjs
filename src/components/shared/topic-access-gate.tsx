@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useMutation } from "@apollo/client";
 import { toast } from "sonner";
 import { Youtube, Lock, HeartHandshake } from "lucide-react";

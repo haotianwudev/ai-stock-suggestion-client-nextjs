@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import Link from 'next/link';
+import Link from "@/components/ui/link";
 import { ArrowLeft, CheckCircle, AlertTriangle, Info, TrendingUp, BarChart3, Search, Rss } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';

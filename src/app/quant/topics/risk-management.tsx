@@ -1,5 +1,5 @@
 import { Shield, Layers, TrendingDown, Landmark, Waves, AlertTriangle, Dice5, Sigma, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getTopicConfig } from "./config";

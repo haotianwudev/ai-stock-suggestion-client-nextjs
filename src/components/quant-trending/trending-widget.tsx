@@ -3,7 +3,7 @@
 import { useMemo } from "react";
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ArrowRight, Flame, ExternalLink } from "lucide-react";
 import { GET_QUANT_TRENDING } from "@/lib/graphql/queries";
 import { QuantTrendingResult, QuantTrendingItem } from "@/lib/graphql/types";

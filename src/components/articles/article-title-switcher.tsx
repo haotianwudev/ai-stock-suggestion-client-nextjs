@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef, useMemo, useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { articles } from "@/data/articles";
 import { ChevronDown, Search, BookOpen, ArrowRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";

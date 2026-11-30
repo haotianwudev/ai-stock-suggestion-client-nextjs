@@ -1,5 +1,5 @@
 import { Shield, TrendingUp, DollarSign, LineChart, BarChart4, BookOpenCheck, Compass, Zap, RefreshCw, ArrowRight, AlertTriangle } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getTopicConfig } from "./config";

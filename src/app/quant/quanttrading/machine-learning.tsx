@@ -1,5 +1,5 @@
 import { Brain, TrendingUp, Zap, GitBranch, Waves, Scale, Gamepad2, Newspaper, Target, ScanSearch, AlertTriangle, Bot, LineChart } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getQuantTopicConfig } from "./config";

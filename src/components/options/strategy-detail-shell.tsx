@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ArrowLeft, ExternalLink, GraduationCap } from 'lucide-react';
 import { Strategy, strategyIdToSlug } from './strategy-config';
 import { StrategyPayoffPanel } from './strategy-payoff-panel';

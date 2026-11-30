@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ForumThread } from "@/lib/graphql/types";
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare, Pin, ExternalLink } from "lucide-react";

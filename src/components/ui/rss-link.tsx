@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import Link from "@/components/ui/link";
 import { Rss } from 'lucide-react';
 
 interface RSSLinkProps {

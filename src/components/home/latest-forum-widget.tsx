@@ -2,7 +2,7 @@
 
 import { useQuery } from "@apollo/client";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ArrowRight, MessagesSquare, MessageSquare, Pin } from "lucide-react";
 import { GET_FORUM_THREADS } from "@/lib/graphql/queries";
 import { ForumThreadList, ForumThread } from "@/lib/graphql/types";

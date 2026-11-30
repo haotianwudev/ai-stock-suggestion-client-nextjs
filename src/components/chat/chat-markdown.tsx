@@ -10,7 +10,7 @@ import { MarkdownTextPrimitive, type MarkdownTextPrimitiveProps } from "@assista
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 
 // The model sometimes writes citation links as a full absolute URL (e.g. a GraphQL/article
 // query returned a canonical URL) rather than a relative path. A plain `href?.startsWith("/")`

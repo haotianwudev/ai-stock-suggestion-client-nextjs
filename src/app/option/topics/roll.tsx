@@ -1,5 +1,5 @@
 import { RotateCcw, Compass, Shield, Zap, ArrowRight, ListChecks } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { ComparisonGrid, ComparisonCard } from "@/components/articles/article-visuals";

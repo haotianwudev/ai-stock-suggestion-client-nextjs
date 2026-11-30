@@ -1,5 +1,5 @@
 import { Bot, FileSearch, Database, Users2, Plug, Repeat2, Newspaper, Code2, AlertTriangle, Layers, Brain, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getTopicConfig } from "./config";

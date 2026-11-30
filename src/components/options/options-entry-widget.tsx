@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useQuery } from "@apollo/client";
 import { ArrowRight, Activity, Lock } from "lucide-react";
 import { GET_VOL_REGIME } from "@/lib/graphql/queries";

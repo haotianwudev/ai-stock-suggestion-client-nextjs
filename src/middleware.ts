@@ -66,8 +66,11 @@ export async function middleware(request: NextRequest) {
   return response;
 }
 
+// Only routes that read the Supabase session server-side need the cookie
+// refresh: the OAuth callback and the admin pages/API. Pages and their
+// prefetches read the session client-side (use-user.tsx), and the browser
+// client refreshes its own token. Running this on every page request was a
+// Vercel function invocation per page view.
 export const config = {
-  matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
-  ],
+  matcher: ["/auth/:path*", "/api/:path*", "/admin/:path*"],
 };

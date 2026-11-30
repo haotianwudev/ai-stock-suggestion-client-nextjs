@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ChevronRight, Layers, ArrowRight, FileText } from "lucide-react";
 import { WikiEntry } from "@/data/wiki";
 import { SlotKicker } from "@/components/articles/article-frame";

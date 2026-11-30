@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import {
   Search,
   X,
@@ -213,8 +213,6 @@ export function WikiIndex() {
                     <Link
                       key={entry.path}
                       href={`/wiki/${entry.path}`}
-                      // No viewport prefetch: each prefetch is an ISR read of that page.
-                      prefetch={false}
                       className="group flex flex-col justify-between p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-[#A8672E]/50 dark:hover:border-[#D08F52]/50 hover:shadow-md transition-all"
                     >
                       <div>

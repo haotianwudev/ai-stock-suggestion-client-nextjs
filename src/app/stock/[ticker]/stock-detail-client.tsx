@@ -21,7 +21,7 @@ import {
   type StockAgentSuggestion,
   type SophieAnalysis
 } from "@/lib/graphql/types";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { ArrowLeft, Loader2 } from "lucide-react";
 import { StockChart } from "@/components/stock/stock-chart";
 import { StockCompanyInfo } from "@/components/stock/stock-company-info";

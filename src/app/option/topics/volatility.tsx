@@ -1,5 +1,5 @@
 import { Activity, TrendingUp, BarChart3, Brain, Eye, Shield, Zap, RefreshCw, ArrowRight, Compass } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { ComparisonGrid, ComparisonCard, FormulaPanel } from "@/components/articles/article-visuals";

@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import Image from "next/image";
 import { Menu, Clock, BookOpen, MessagesSquare, Crown, User, LogOut, HeartHandshake } from "lucide-react";
 import { ThemeToggle } from "@/components/theme/theme-toggle";

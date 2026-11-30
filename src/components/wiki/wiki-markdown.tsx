@@ -4,7 +4,7 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 
 const components: Components = {
   h1: ({ children }) => (

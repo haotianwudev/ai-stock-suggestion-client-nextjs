@@ -1,5 +1,5 @@
 import { BarChart3, TrendingUp, AlertTriangle, Target, Shield, Activity, Compass, Database, Receipt, Lock, Brain, Layers } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getQuantTopicConfig } from "./config";

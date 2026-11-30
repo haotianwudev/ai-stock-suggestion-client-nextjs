@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { PartyPopper } from "lucide-react";
 import { useUser } from "@/hooks/use-user";
 import { useLanguage } from "@/hooks/use-language";

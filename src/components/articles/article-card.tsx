@@ -1,9 +1,6 @@
 "use client";
 
-// Card links skip viewport prefetch: a page of cards would otherwise fetch
-// every visible article's payload, each billed as an ISR read.
-
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ArrowRight, Music, Maximize2, PlayCircle, ImageIcon, Bookmark } from "lucide-react";
 import { FullScreenImageViewer } from "@/components/ui/full-screen-image-viewer";
@@ -269,7 +266,6 @@ export function ArticleCard({ title, description, slug, date, imageUrl, googleDo
                     )}
                     {!noSummary && (
                       <Link
-                        prefetch={false}
                         href={`/articles/${seriesSlug ?? slug}`}
                         className="flex-1 inline-flex items-center justify-center px-2 py-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-slate-800 dark:text-slate-200 hover:text-[#A8672E] dark:hover:text-[#D08F52] hover:border-[#A8672E]/40 dark:hover:border-[#D08F52]/40 font-semibold shadow-xs transition-colors text-sm"
                       >

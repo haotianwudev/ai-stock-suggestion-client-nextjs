@@ -1,5 +1,5 @@
 import { Activity, TrendingUp, TrendingDown, BarChart3, Calendar, Radio, Shield, Settings, AlertTriangle, Target, Layers, FlaskConical, Brain, Workflow } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getQuantTopicConfig } from "./config";

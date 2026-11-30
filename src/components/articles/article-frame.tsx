@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useMutation, useQuery } from "@apollo/client";
 import { toast } from "sonner";
 import { ArrowLeft, ArrowRight, FileText, BookOpen, ExternalLink, Maximize2, Minimize2, PlayCircle, ImageIcon, Layers, TrendingUp, X, Bookmark, ThumbsUp } from "lucide-react";

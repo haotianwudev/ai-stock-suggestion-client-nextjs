@@ -1,5 +1,5 @@
 import { TrendingUp, AlertTriangle, Dice5, Sigma, Shield, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getTopicConfig } from "./config";

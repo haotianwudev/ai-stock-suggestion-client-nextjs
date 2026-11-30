@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from "@/components/ui/link";
 import { ArrowLeft, TrendingDown, TrendingUp, User, Landmark, Briefcase, AlertTriangle, BookOpen, DollarSign, BarChart2, ShieldAlert, ArrowRight, Activity, Zap, Globe, Music, Maximize2 } from 'lucide-react';
 import { ArticleFrame, InfographicSlot } from '@/components/articles/article-frame';
 

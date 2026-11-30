@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { useQuery } from "@apollo/client";
 import { GET_FORUM_THREADS } from "@/lib/graphql/queries";
 import { ForumThreadList } from "@/lib/graphql/types";

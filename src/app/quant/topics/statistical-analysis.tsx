@@ -1,5 +1,5 @@
 import { BarChart3, Layers, GitCommitHorizontal, Link2, TrendingUp, AlertTriangle, Dice5, Shield, ArrowRight } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, StatTile, ChapterHeading } from "@/components/shared/section-card";
 import { getTopicConfig } from "./config";

@@ -1,5 +1,5 @@
 import { GraduationCap, Brain, TrendingUp, AlertTriangle, Leaf, Vote, Bitcoin, Ban, Wallet, LineChart } from "lucide-react";
-import Link from "next/link";
+import Link from "@/components/ui/link";
 import { TopicDetailShell } from "@/components/shared/topic-detail-shell";
 import { SectionCard, ChapterHeading } from "@/components/shared/section-card";
 import { getTopicConfig } from "./config";
