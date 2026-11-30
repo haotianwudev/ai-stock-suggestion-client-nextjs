@@ -23,6 +23,12 @@ const CATEGORY_NAMES: Record<string, string> = {
   macro: "Macroeconomics & Business Cycles",
 };
 
+// Unfiltered, the index shows only the newest few entries per domain; "View
+// Domain" and search/filter reach the rest. Rendering all ~280 cards made this
+// page ~670 KB of HTML, and every uncached read of it is billed as ISR read
+// units by size (1 unit per 8 KB) -- it was by far the heaviest page.
+const ENTRIES_PER_DOMAIN_PREVIEW = 6;
+
 export function WikiIndex() {
   const [searchText, setSearchText] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
@@ -203,10 +209,12 @@ export function WikiIndex() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {entries.map((entry) => (
+                  {(searchText || selectedCategory ? entries : entries.slice(0, ENTRIES_PER_DOMAIN_PREVIEW)).map((entry) => (
                     <Link
                       key={entry.path}
                       href={`/wiki/${entry.path}`}
+                      // No viewport prefetch: each prefetch is an ISR read of that page.
+                      prefetch={false}
                       className="group flex flex-col justify-between p-5 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 hover:border-[#A8672E]/50 dark:hover:border-[#D08F52]/50 hover:shadow-md transition-all"
                     >
                       <div>

@@ -2,6 +2,21 @@
 User-agent: *
 Allow: /
 
+# SEO-tool and bulk scraper crawlers: no search traffic in return, and every
+# page they sweep is an uncached ISR read on Vercel. Search engines and AI
+# search crawlers stay allowed above.
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: BLEXBot
+User-agent: DataForSeoBot
+User-agent: PetalBot
+User-agent: Bytespider
+User-agent: SeekportBot
+User-agent: serpstatbot
+Disallow: /
+
 # Host
 Host: https://www.sophie-ai-finance.com
 
