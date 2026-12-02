@@ -134,16 +134,17 @@ export default function GammaExposureArticle() {
 
           <div className="mb-4">
             <FormulaPanel
-              formula="\text{GEX} = \sum_{i} \left( \Gamma_i \times \text{OI}_i \times C \times S \times 1\% \right)"
-              legend="Γᵢ = gamma at strike i · OIᵢ = open interest at strike i · C = contract multiplier · S = spot price"
+              formula="\text{GEX} = \sum_{i} \left( \Gamma_i \times \text{OI}_i \times C \times S^2 \times 1\% \right)"
+              legend="Γᵢ = gamma at strike i · OIᵢ = open interest at strike i · C = contract multiplier · S = spot price (S × 1% turns gamma into shares to hedge; the second S turns shares into dollars)"
               example={{
                 label: 'Illustrative Example — single call strike',
                 rows: [
-                  { label: 'Given', value: 'Γ = 0.05 · OI = 10,000 · C = 100 shares · S = $4,000 (1% move = $40)' },
-                  { label: 'GEX', value: '0.05 × 10,000 × 100 × 4,000 × 1%' },
+                  { label: 'Given', value: 'Γ = 0.002 · OI = 10,000 · C = 100 shares · S = $4,000 (1% move = $40)' },
+                  { label: 'Shares to hedge', value: '0.002 × 10,000 × 100 × 4,000 × 1% = 80,000 shares' },
+                  { label: 'GEX', value: '80,000 shares × $4,000 = 0.002 × 10,000 × 100 × 4,000² × 1%' },
                 ],
-                result: { value: '$2,000,000 per 1% move' },
-                note: 'For a 1% move in the underlying, market makers must hedge roughly $2,000,000 of notional exposure from this single strike alone.',
+                result: { value: '$320,000,000 per 1% move' },
+                note: 'For a 1% move in the underlying, market makers must buy or sell roughly 80,000 shares — about $320 million of notional — to hedge this single strike alone.',
               }}
             />
           </div>

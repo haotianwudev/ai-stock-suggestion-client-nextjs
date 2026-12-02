@@ -106,7 +106,7 @@ export function ThreadDetailClient({ threadId }: { threadId: string }) {
         <p className="text-sm text-slate-500">Thread not found.</p>
       )}
 
-      {thread && <PostList threadId={thread.id} />}
+      {thread && <PostList threadId={thread.id} categorySlug={thread.categorySlug} locked={thread.locked} />}
 
       {thread && (
         <PostComposer

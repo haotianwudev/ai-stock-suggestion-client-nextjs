@@ -38,7 +38,7 @@ export function CommentSection({ contentSlug, title }: { contentSlug: string; ti
 
       {thread && (
         <div className="mb-4">
-          <PostList threadId={thread.id} />
+          <PostList threadId={thread.id} categorySlug={thread.categorySlug} locked={thread.locked} />
         </div>
       )}
 

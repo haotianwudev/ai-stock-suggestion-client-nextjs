@@ -13,11 +13,21 @@ import { canDeletePost } from "@/lib/forum";
 import { ForumMarkdown } from "@/components/forum/forum-markdown";
 import { TierBadge } from "@/components/shared/tier-badge";
 
-export function PostItem({ post, indented = false }: { post: ForumPost; indented?: boolean }) {
+export function PostItem({
+  post,
+  indented = false,
+  onReply,
+}: {
+  post: ForumPost;
+  indented?: boolean;
+  /** Shown as a Reply button for signed-in users when given. */
+  onReply?: (post: ForumPost) => void;
+}) {
   const { user, profile } = useUser();
   const isOwner = user?.id === post.authorId;
   const canDelete = canDeletePost(user?.id, post.authorId, profile?.tier ?? 1);
   const isModerator = !isOwner && canDelete;
+  const canReply = !!user && !!onReply;
 
   const [isEditing, setIsEditing] = useState(false);
   const [draft, setDraft] = useState(post.body);
@@ -105,8 +115,16 @@ export function PostItem({ post, indented = false }: { post: ForumPost; indented
           <ForumMarkdown content={post.body} className="mt-1.5" />
         )}
 
-        {!isEditing && (isOwner || canDelete) && (
+        {!isEditing && (canReply || isOwner || canDelete) && (
           <div className="mt-2 flex gap-3 pt-1 border-t border-gray-100 dark:border-gray-800/60">
+            {canReply && (
+              <button
+                className="text-xs font-medium text-slate-500 hover:text-[#A8672E] dark:hover:text-[#D08F52] transition-colors"
+                onClick={() => onReply?.(post)}
+              >
+                Reply
+              </button>
+            )}
             {isOwner && (
               <button
                 className="text-xs font-medium text-slate-500 hover:text-[#A8672E] dark:hover:text-[#D08F52] transition-colors"
@@ -115,6 +133,7 @@ export function PostItem({ post, indented = false }: { post: ForumPost; indented
                 Edit
               </button>
             )}
+            {canDelete && (
             <button
               className="text-xs font-medium text-slate-500 hover:text-red-600 dark:hover:text-red-400 transition-colors"
               onClick={handleDelete}
@@ -122,6 +141,7 @@ export function PostItem({ post, indented = false }: { post: ForumPost; indented
             >
               {isModerator ? "Delete (Mod)" : "Delete"}
             </button>
+            )}
           </div>
         )}
       </div>
