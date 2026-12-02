@@ -77,4 +77,5 @@ For a 100-year ATM put with r = 4.4%, q = 1.5% and σ = 20%, Black–Scholes giv
 ## Related Reading
 
 - [Warren Buffett (1930–2026): Life, Philosophy, Berkshire & Quantitative Finance](/articles/warren-buffett-1930-2026-life-philosophy-quant-finance)
+- [Watch on YouTube](https://youtu.be/1OB7gPz6ObA)
 - [Full Research Paper](https://docs.google.com/document/d/e/2PACX-1vQhLYLBXLiYcmZuF7NL7UDb0kgAc88jVFLwu8MOvTt6b0j1iFzMCMabR0jxXRpGwvxLREJ8yiAFrAQg/pub)
