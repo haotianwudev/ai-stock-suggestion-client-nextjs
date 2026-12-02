@@ -2,6 +2,17 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2026Q4: Article[] = [
   {
+    title: "Warren Buffett (1930–2026): Life, Philosophy, Berkshire & Quantitative Finance",
+    description: "Buffett died at 96. From a $105k Omaha partnership to a $1.22T Berkshire, see how Wall Street math's fiercest critic quietly reshaped quant finance.",
+    slug: "warren-buffett-1930-2026-life-philosophy-quant-finance",
+    date: "December 2, 2026",
+    imageUrl: "https://i.imgur.com/75TYnhQ.jpeg",
+    infographicUrl: "https://i.imgur.com/75TYnhQ.jpeg",
+    deepResearch: true,
+    googleDoc: "https://docs.google.com/document/d/e/2PACX-1vQhLYLBXLiYcmZuF7NL7UDb0kgAc88jVFLwu8MOvTt6b0j1iFzMCMabR0jxXRpGwvxLREJ8yiAFrAQg/pub",
+    labels: [ArticleLabel.QUANT, ArticleLabel.STOCK_ANALYSIS, ArticleLabel.FORM13F],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 4): Market Making",
     description: "How market makers really earn their edge: locals vs paper, the trader's option, immediacy, adverse selection, and the ArcSine law of P&L streaks.",
     slug: "dynamic-hedging-taleb-lesson-4",

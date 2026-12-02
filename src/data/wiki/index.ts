@@ -25,6 +25,25 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "form13f/warren-buffett-legacy",
+    title: "Warren Buffett's Legacy (Dec 2026)",
+    articleSlug: "warren-buffett-1930-2026-life-philosophy-quant-finance",
+    date: "2026-12-02",
+    labels: [ArticleLabel.QUANT, ArticleLabel.STOCK_ANALYSIS, ArticleLabel.FORM13F],
+    topics: [
+      "warren buffett",
+      "berkshire hathaway",
+      "insurance float",
+      "owner earnings",
+      "factor investing",
+      "kelly criterion",
+      "black-scholes",
+      "succession",
+    ],
+    summary:
+      "Warren Buffett (1930–2026): his career from the 0/25/6 partnership to a $1.22T Berkshire, the float–moat–owner-earnings–permanent-capital flywheel, Greg Abel's succession and the 2034 voting unwind, and how quants decoded his alpha through quality factors, 1.7:1 float leverage, Kelly sizing, and his long-dated index puts.",
+  },
+  {
     path: "option-strategy/dynamic-hedging-taleb",
     title: "Taleb's Dynamic Hedging (Book Series)",
     articleSlug: "dynamic-hedging-taleb-video-series",
