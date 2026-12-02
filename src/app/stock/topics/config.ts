@@ -378,6 +378,10 @@ export const topicsConfig: Record<string, TopicConfig> = {
           articleSlug: "5-questions-to-ai-to-get-rich-until-you-wake-up",
         },
         {
+          text: "Warren Buffett's Legacy (Dec 2026)",
+          articleSlug: "warren-buffett-1930-2026-life-philosophy-quant-finance",
+        },
+        {
           text: "India's Options & Jane Street (Jul 2025)",
           articleSlug: "jane-street-precedent-market-manipulation",
         },
