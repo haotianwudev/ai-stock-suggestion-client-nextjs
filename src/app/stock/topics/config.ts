@@ -146,6 +146,10 @@ export const topicsConfig: Record<string, TopicConfig> = {
           articleSlug: "buffett-legacy-berkshire-succession",
         },
         {
+          text: "Buffett's Legacy (Dec 2026)",
+          articleSlug: "warren-buffett-1930-2026-life-philosophy-quant-finance",
+        },
+        {
           text: "The Worldly Wisdom of Munger (Aug 2025)",
           articleSlug: "worldly-wisdom-charles-munger-multidisciplinary-approach",
         },
