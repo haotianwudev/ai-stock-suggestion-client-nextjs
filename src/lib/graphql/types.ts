@@ -297,6 +297,7 @@ export interface User {
   donatedCents: number;
   tier: number;
   preferredVideoSource: string;
+  emailReplyNotifications?: boolean;
 }
 
 export interface LikeResult {
@@ -525,4 +526,23 @@ export interface OptionSnapshotResult {
   divergence?: SkewDivergence | null;
   flow?: OpenInterestFlow | null;
   strikeFlow: StrikeFlow[];
+}
+
+export interface AppNotification {
+  id: string;
+  type: string;
+  threadId: string;
+  postId?: string | null;
+  threadTitle: string;
+  categorySlug?: string | null;
+  actorDisplayName?: string | null;
+  actorAvatarUrl?: string | null;
+  snippet?: string | null;
+  createdAt: string;
+  read: boolean;
+}
+
+export interface NotificationList {
+  items: AppNotification[];
+  unreadCount: number;
 }

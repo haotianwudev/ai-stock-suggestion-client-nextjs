@@ -7,6 +7,7 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { LanguageToggle } from "@/components/layout/language-toggle";
 import { SearchBar } from "@/components/search/search-bar";
 import { AuthStatus } from "@/components/auth/auth-status";
+import { NotificationBell } from "@/components/notifications/notification-bell";
 import { WelcomeGate } from "@/components/auth/welcome-gate";
 import { RegisterServiceWorker } from "@/components/pwa/register-service-worker";
 import { Button } from "@/components/ui/button";
@@ -103,6 +104,7 @@ export function Header() {
           </div>
 
           {/* Auth status (Avatar / Login) accessible directly in header on both mobile & desktop */}
+          <NotificationBell />
           <AuthStatus />
 
           {/* Mobile nav menu */}

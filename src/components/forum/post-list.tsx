@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@apollo/client";
 import { X } from "lucide-react";
 import { GET_FORUM_POSTS, REPLY_TO_POST } from "@/lib/graphql/queries";
@@ -28,6 +28,14 @@ export function PostList({
   // The post being replied to. Its top-level ancestor is where the composer opens.
   const [replyTarget, setReplyTarget] = useState<ForumPost | null>(null);
 
+  // Links from notifications end in #post-<id>; posts load after the page, so
+  // the browser's own jump misses. Scroll once they're on screen.
+  const loaded = !!data;
+  useEffect(() => {
+    if (!loaded || !window.location.hash.startsWith("#post-")) return;
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [loaded]);
+
   if (loading && !data) {
     return (
       <div className="space-y-3">
@@ -49,8 +57,9 @@ export function PostList({
   }
 
   // v1 supports exactly one level of nesting: top-level posts, then their
-  // direct replies indented once underneath. A reply to a reply is stored under
-  // the same top-level post and names who it answers with an @mention.
+  // direct replies indented once underneath. A reply to a reply is filed by the
+  // server under the same top-level post (and notifies the reply's author); it
+  // names who it answers with an @mention.
   const topLevel = posts.filter((p) => !p.parentPostId);
   const repliesByParent = new Map<string, ForumPost[]>();
   for (const post of posts) {
@@ -78,7 +87,7 @@ export function PostList({
               categorySlug={categorySlug}
               onCancel={() => setReplyTarget(null)}
               onSubmit={async (body) => {
-                await replyToPost({ variables: { threadId, parentPostId: post.id, body } });
+                await replyToPost({ variables: { threadId, parentPostId: replyTarget.id, body } });
                 setReplyTarget(null);
               }}
             />

@@ -18,6 +18,7 @@ export interface Profile {
   donatedCents: number;
   tier: number;
   preferredVideoSource: "youtube" | "bilibili";
+  emailReplyNotifications: boolean;
 }
 
 interface UserContextValue {
@@ -93,6 +94,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
       donatedCents: me?.donatedCents ?? 0,
       tier: me?.tier ?? 1,
       preferredVideoSource: me?.preferredVideoSource === "bilibili" ? "bilibili" : "youtube",
+      emailReplyNotifications: me?.emailReplyNotifications ?? true,
     };
   }
 

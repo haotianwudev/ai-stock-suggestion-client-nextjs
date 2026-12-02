@@ -385,6 +385,7 @@ export const ME = gql`
       donatedCents
       tier
       preferredVideoSource
+      emailReplyNotifications
     }
   }
 `;
@@ -675,5 +676,38 @@ export const GET_OPTION_SNAPSHOT = gql`
         volume
       }
     }
+  }
+`;
+
+export const MY_NOTIFICATIONS = gql`
+  query MyNotifications($limit: Int) {
+    myNotifications(limit: $limit) {
+      unreadCount
+      items {
+        id
+        type
+        threadId
+        postId
+        threadTitle
+        categorySlug
+        actorDisplayName
+        actorAvatarUrl
+        snippet
+        createdAt
+        read
+      }
+    }
+  }
+`;
+
+export const MARK_NOTIFICATIONS_READ = gql`
+  mutation MarkNotificationsRead($ids: [ID!]) {
+    markNotificationsRead(ids: $ids)
+  }
+`;
+
+export const SET_EMAIL_REPLY_NOTIFICATIONS = gql`
+  mutation SetEmailReplyNotifications($enabled: Boolean!) {
+    setEmailReplyNotifications(enabled: $enabled)
   }
 `;

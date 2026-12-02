@@ -67,7 +67,7 @@ export function PostItem({
   }
 
   return (
-    <div className={`flex gap-3 ${indented ? "ml-10 mt-3" : ""}`}>
+    <div id={`post-${post.id}`} className={`flex gap-3 scroll-mt-24 ${indented ? "ml-10 mt-3" : ""}`}>
       <Avatar size="sm" className="mt-0.5 shrink-0 border border-gray-200 dark:border-gray-800">
         <AvatarImage src={post.authorAvatarUrl ?? undefined} alt={authorName} />
         <AvatarFallback className="font-semibold text-xs text-slate-700 dark:text-slate-300">{initials}</AvatarFallback>

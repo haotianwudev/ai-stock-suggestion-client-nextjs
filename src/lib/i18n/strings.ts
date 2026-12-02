@@ -101,6 +101,14 @@ export const en = {
     editProfile: "Edit profile",
     signOut: "Sign out",
   },
+  notifications: {
+    bellLabel: "Notifications",
+    heading: "Notifications",
+    markAllRead: "Mark all read",
+    empty: "No notifications yet. When someone replies to you, it shows up here.",
+    repliedIn: "{name} replied in {title}",
+    someone: "Someone",
+  },
   tierUpDialog: {
     nice: "Nice!",
   },
@@ -128,6 +136,11 @@ export const en = {
     likedVideosCount:
       'Liked {count} video{plural} on YouTube — hit the "Like on YouTube" button on any article to rank up further.',
     premiumBadge: "Premium",
+    replyEmails: "Email me when someone replies",
+    replyEmailsDescription:
+      "Replies always show under the bell at the top of the page. This also sends you an email with a link to the reply.",
+    replyEmailsOn: "On",
+    replyEmailsOff: "Off",
     preferredVideoPlatform: "Preferred video platform",
     unlocksAt: "Unlocks at {tier}",
     videoPlatformDescription:
@@ -313,6 +326,14 @@ export const zh: typeof en = {
     editProfile: "编辑个人资料",
     signOut: "退出登录",
   },
+  notifications: {
+    bellLabel: "通知",
+    heading: "通知",
+    markAllRead: "全部标为已读",
+    empty: "暂无通知。有人回复你时会显示在这里。",
+    repliedIn: "{name} 在《{title}》中回复了你",
+    someone: "有人",
+  },
   tierUpDialog: {
     nice: "太棒了！",
   },
@@ -338,6 +359,10 @@ export const zh: typeof en = {
     subscribedDescription: "可晋升为{tier}并自动解锁所有文章。我们不会验证——这是诚信自律机制。",
     likedVideosCount: "已在YouTube点赞 {count} 个视频——在任意文章页点击“在YouTube点赞”按钮即可继续升级。",
     premiumBadge: "高级功能",
+    replyEmails: "有人回复时发邮件通知我",
+    replyEmailsDescription: "回复总会显示在页面顶部的铃铛里。开启后，还会给你发一封带回复链接的邮件。",
+    replyEmailsOn: "开启",
+    replyEmailsOff: "关闭",
     preferredVideoPlatform: "首选视频平台",
     unlocksAt: "在{tier}解锁",
     videoPlatformDescription:

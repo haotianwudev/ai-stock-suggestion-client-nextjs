@@ -16,7 +16,7 @@ import { AVATAR_OPTIONS } from "@/lib/avatars";
 import { getTierName, tierUnlockKey, canSetVideoPreference, MIN_VIDEO_PREFERENCE_TIER, canAccessLiveOptions, MIN_LIVE_OPTIONS_TIER, canSetTopicLayoutPreference, MIN_TOPIC_LAYOUT_TIER } from "@/lib/tiers";
 import { getPreferredOptionSource, setPreferredOptionSource, OptionDataSource } from "@/lib/options/options-preferences";
 import { getPreferredTopicLayout, setPreferredTopicLayout, TopicLayout } from "@/lib/topics/topic-layout-preference";
-import { ME, UPDATE_PROFILE, SET_YOUTUBE_SUBSCRIBED, SET_PREFERRED_VIDEO_SOURCE } from "@/lib/graphql/queries";
+import { ME, UPDATE_PROFILE, SET_YOUTUBE_SUBSCRIBED, SET_PREFERRED_VIDEO_SOURCE, SET_EMAIL_REPLY_NOTIFICATIONS } from "@/lib/graphql/queries";
 import { User as MeResult } from "@/lib/graphql/types";
 import { LoginButton } from "@/components/auth/login-button";
 import { TierUpDialog } from "@/components/shared/tier-up-dialog";
@@ -108,6 +108,9 @@ export function ProfileSettingsClient() {
   const [setPreferredVideoSource, { loading: savingVideoSource }] = useMutation<{
     setPreferredVideoSource: MeResult;
   }>(SET_PREFERRED_VIDEO_SOURCE, { refetchQueries: [{ query: ME }] });
+  const [setEmailReplyNotifications] = useMutation(SET_EMAIL_REPLY_NOTIFICATIONS, {
+    refetchQueries: [{ query: ME }],
+  });
 
   const {
     register,
@@ -188,6 +191,17 @@ export function ProfileSettingsClient() {
     if (!canSetVideoPreference(tier) || source === profile?.preferredVideoSource) return;
     try {
       await setPreferredVideoSource({ variables: { source } });
+      toast.success(t("profileSettings.updated"));
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : t("profileSettings.genericError"));
+    }
+  };
+
+  const changeReplyEmails = async (value: "on" | "off") => {
+    const enabled = value === "on";
+    if (enabled === (profile?.emailReplyNotifications ?? true)) return;
+    try {
+      await setEmailReplyNotifications({ variables: { enabled } });
       toast.success(t("profileSettings.updated"));
     } catch (e) {
       toast.error(e instanceof Error ? e.message : t("profileSettings.genericError"));
@@ -318,6 +332,21 @@ export function ProfileSettingsClient() {
             </Link>
           </div>
         </div>
+      </div>
+
+      <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-xs">
+        <PreferenceRow
+          label={t("profileSettings.replyEmails")}
+          description={t("profileSettings.replyEmailsDescription")}
+          options={[
+            { value: "on" as const, label: t("profileSettings.replyEmailsOn") },
+            { value: "off" as const, label: t("profileSettings.replyEmailsOff") },
+          ]}
+          value={(profile?.emailReplyNotifications ?? true) ? "on" : "off"}
+          onSelect={changeReplyEmails}
+          minTier={1}
+          hasAccess
+        />
       </div>
 
       <div className="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 sm:p-8 shadow-xs space-y-6">
