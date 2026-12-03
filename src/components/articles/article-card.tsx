@@ -2,13 +2,15 @@
 
 import Link from "@/components/ui/link";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { ArrowRight, Music, Maximize2, PlayCircle, ImageIcon, Bookmark } from "lucide-react";
+import { ArrowRight, Music, Maximize2, PlayCircle, ImageIcon, Bookmark, Lock, Sparkles } from "lucide-react";
 import { FullScreenImageViewer } from "@/components/ui/full-screen-image-viewer";
 import { useState } from "react";
 import { youtubeThumbnailUrl } from "@/lib/youtube";
 import { useBookmarks } from "@/hooks/use-bookmarks";
 import { useUser } from "@/hooks/use-user";
 import { useLanguage } from "@/hooks/use-language";
+import { articles } from "@/data/articles";
+import { activeEarlyAccessTier, getTierMetadata } from "@/lib/tiers";
 
 interface ArticleCardProps {
   title: string;
@@ -28,21 +30,34 @@ interface ArticleCardProps {
   podcastUrl?: string;
   /** Lesson card of a book series: link to the series page instead of /articles/{slug}. */
   seriesSlug?: string;
+  earlyAccessTier?: number;
 }
 
-export function ArticleCard({ title, description, slug, date, imageUrl, googleDoc, websiteUrl, deepResearch, youtubeUrl, bilibiliUrl, bilibiliTitle, isVideo, options, noSummary, podcastUrl, seriesSlug }: ArticleCardProps) {
+export function ArticleCard({ title, description, slug, date, imageUrl, googleDoc, websiteUrl, deepResearch, youtubeUrl, bilibiliUrl, bilibiliTitle, isVideo, options, noSummary, podcastUrl, seriesSlug, earlyAccessTier }: ArticleCardProps) {
   const [isImageViewerOpen, setIsImageViewerOpen] = useState(false);
   const { isBookmarked, toggleBookmark, bookmarking } = useBookmarks();
   const bookmarked = isBookmarked(slug);
   const { profile } = useUser();
   const { t, language } = useLanguage();
+  // Resolve earlyAccessTier / seriesSlug from the registry as fallback so every
+  // ArticleCard caller (homepage, /option, /quant, topics) stays in sync automatically.
+  const registryEntry = articles.find((a) => a.slug === slug);
+  const resolvedSeriesSlug = seriesSlug ?? registryEntry?.seriesSlug;
+  const requiredEarlyTier = activeEarlyAccessTier(earlyAccessTier ?? registryEntry?.earlyAccessTier, date);
+  const lockedEarlyAccess = requiredEarlyTier !== null && (profile?.tier ?? 1) < requiredEarlyTier;
+  const earlyTierMeta = requiredEarlyTier !== null ? getTierMetadata(requiredEarlyTier) : null;
+  const lessonMatch = resolvedSeriesSlug ? slug.match(/-lesson-(\d+)$/) : null;
+  const articleHref = resolvedSeriesSlug
+    ? `/articles/${resolvedSeriesSlug}${lessonMatch ? `?lesson=${lessonMatch[1]}` : ""}`
+    : `/articles/${slug}`;
+
   // In Chinese mode, prefer the video's actual Chinese title (from the Bilibili cross-post)
   // over the article's English title, when one was captured for this article.
   const displayTitle = language === "zh" && bilibiliTitle ? bilibiliTitle : title;
   // Same video, whichever platform the reader prefers -- falls back to YouTube
   // when there's no Bilibili cross-post, or no preference set.
   const preferBilibili = profile?.preferredVideoSource === "bilibili" && Boolean(bilibiliUrl);
-  const primaryVideoUrl = preferBilibili ? bilibiliUrl : youtubeUrl;
+  const primaryVideoUrl = lockedEarlyAccess ? undefined : (preferBilibili ? bilibiliUrl : youtubeUrl);
   const primaryVideoLabel = preferBilibili ? "Bilibili" : "YouTube";
   // Bilibili's brand pink instead of YouTube red when that's the active source.
   const videoButtonGradient = preferBilibili
@@ -86,7 +101,12 @@ export function ArticleCard({ title, description, slug, date, imageUrl, googleDo
               >
                 <Maximize2 className="h-3 w-3" />
               </button>
-              {(isVideo || hasAttachedVideo) && (
+              {earlyTierMeta ? (
+                <span className="absolute top-2 right-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-600 text-xs text-white font-semibold shadow">
+                  {lockedEarlyAccess ? <Lock className="h-3 w-3" /> : <Sparkles className="h-3 w-3" />}
+                  {earlyTierMeta.shortName}+ Early
+                </span>
+              ) : (isVideo || hasAttachedVideo) && (
                 <span className="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-gradient-to-r from-red-600 to-red-700 text-xs text-white font-semibold shadow">
                   {t("articleCard.video")}
                 </span>
@@ -266,7 +286,7 @@ export function ArticleCard({ title, description, slug, date, imageUrl, googleDo
                     )}
                     {!noSummary && (
                       <Link
-                        href={`/articles/${seriesSlug ?? slug}`}
+                        href={articleHref}
                         className="flex-1 inline-flex items-center justify-center px-2 py-2 rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 text-slate-800 dark:text-slate-200 hover:text-[#A8672E] dark:hover:text-[#D08F52] hover:border-[#A8672E]/40 dark:hover:border-[#D08F52]/40 font-semibold shadow-xs transition-colors text-sm"
                       >
                         <span className="truncate">{t("articleCard.readArticle")}</span>

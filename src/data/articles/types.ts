@@ -31,6 +31,8 @@ export interface Article {
   options?: boolean;
   pinned?: boolean;
   premiumContent?: boolean;
+  /** Unlisted early-access video gated to this tier (e.g. 4 or 5) until `date` arrives, then auto-unblocked. */
+  earlyAccessTier?: number;
   noSummary?: boolean;
   podcastUrl?: string;
   labels?: ArticleLabel[]; // Array of predefined labels for filtering

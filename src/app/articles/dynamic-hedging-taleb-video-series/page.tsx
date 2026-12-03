@@ -1,7 +1,7 @@
 'use client';
 
 import { ArticleFrame } from '@/components/articles/article-frame';
-import { SeriesPlayer, SeriesRoadmap, publishedCount, useSeriesSelection, type SeriesLesson } from '@/components/articles/book-series';
+import { SeriesPlayer, SeriesRoadmap, publishedCount, earlyAccessCount, useSeriesSelection, type SeriesLesson } from '@/components/articles/book-series';
 import { FormulaPanel, Jargon, ComparisonGrid, ComparisonCard } from '@/components/articles/article-visuals';
 import { BookOpen, GitBranch, Layers } from 'lucide-react';
 
@@ -55,6 +55,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch 4–5',
     minutes: '10:46',
     focus: 'Stop orders and the path of illiquidity, barrier vacuums, portfolio insurance in 1987; mechanical vs behavioral arbitrage and the squeeze.',
+    youtubeUrl: 'https://youtu.be/KOCJhLIS3bQ',
+    earlyAccessTier: 4,
+    publicDate: 'December 7, 2026',
   },
   {
     n: 6,
@@ -155,10 +158,10 @@ const LESSONS: SeriesLesson[] = [
   },
 ];
 
-const published = publishedCount(LESSONS);
-
 export default function ArticlePage() {
   const { selected, select } = useSeriesSelection(LESSONS);
+  const published = publishedCount(LESSONS);
+  const early = earlyAccessCount(LESSONS);
 
   return (
     <ArticleFrame slug={SLUG} hideVideoCard>
@@ -171,7 +174,11 @@ export default function ArticlePage() {
             { v: String(LESSONS.length), l: 'Video Lessons', s: 'the whole book, in order' },
             { v: '23 + 7', l: 'Chapters + Modules', s: 'Part I markets, Part II Greeks, Part III exotics' },
             { v: '1997', l: 'First Published', s: 'Wiley' },
-            { v: `${published} / ${LESSONS.length}`, l: 'Published So Far', s: 'new lessons added here' },
+            {
+              v: early > 0 ? `${published} + ${early}` : `${published} / ${LESSONS.length}`,
+              l: early > 0 ? 'Public + Early Access' : 'Published So Far',
+              s: early > 0 ? `${published} public · ${early} early access` : 'new lessons added here',
+            },
           ].map((s) => (
             <div key={s.l} className="bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4">
               <div className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#1D8A70] dark:text-[#3CBF9C]">{s.v}</div>

@@ -10,7 +10,7 @@ import { ApolloClient, InMemoryCache, HttpLink, from, gql } from "@apollo/client
 import { onError } from "@apollo/client/link/error";
 import { getGraphQLUri, fetchWithTimeout } from "@/lib/apollo/gql-config";
 import { useUser } from "@/hooks/use-user";
-import { canAccessPremiumContent } from "@/lib/tiers";
+import { canAccessEarlyAccess, canAccessPremiumContent } from "@/lib/tiers";
 
 interface StockSearchResult {
   ticker: string;
@@ -98,7 +98,9 @@ export function SearchBar() {
           slug: article.seriesSlug ?? article.slug,
           description: article.description || '',
           imageUrl: article.imageUrl,
-          youtubeUrl: article.youtubeUrl,
+          youtubeUrl: canAccessEarlyAccess(profile?.tier, article.earlyAccessTier, article.date)
+            ? article.youtubeUrl
+            : undefined,
           isVideo: article.isVideo,
           type: 'article'
         });

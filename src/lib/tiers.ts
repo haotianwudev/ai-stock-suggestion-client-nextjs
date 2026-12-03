@@ -183,6 +183,42 @@ export function canAccessPremiumContent(tier: number): boolean {
   return tier >= MIN_PREMIUM_TIER;
 }
 
+/**
+ * Returns the active tier requirement for an early-access video/article, or `null`
+ * once `publicDate` (e.g. "December 7, 2026" or "2026-12-07") has arrived —
+ * automatically lifting the tier gate with no follow-up code edit needed.
+ */
+export function activeEarlyAccessTier(
+  earlyAccessTier?: number,
+  publicDate?: string,
+  now: Date = new Date()
+): number | null {
+  if (!earlyAccessTier) return null;
+  if (publicDate) {
+    const iso = publicDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    const cutoff = iso
+      ? Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]))
+      : (() => {
+          const d = new Date(publicDate);
+          return Number.isNaN(d.getTime())
+            ? Number.NaN
+            : Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+        })();
+    if (!Number.isNaN(cutoff) && now.getTime() >= cutoff) return null;
+  }
+  return earlyAccessTier;
+}
+
+/** Returns true when the user can watch/access an early-access item (or its public date has passed). */
+export function canAccessEarlyAccess(
+  userTier: number | null | undefined,
+  earlyAccessTier?: number,
+  publicDate?: string
+): boolean {
+  const required = activeEarlyAccessTier(earlyAccessTier, publicDate);
+  return required === null || (userTier ?? 1) >= required;
+}
+
 /** Tier required to comment or post in the forum. Mirrors MIN_COMMENT_TIER in
  * server/src/resolvers/forum.js -- keep both in sync. */
 export const MIN_COMMENT_TIER = 3;
@@ -379,6 +415,7 @@ export const TIER_PERKS_LADDER: TierPerkDefinition[] = [
     howToEarn: "10 video likes or $9.99+ donation",
     perks: [
       "Full access to locked premium research deep-dives",
+      "Early access to unreleased book-series videos before public launch",
       "Choose preferred video platform (YouTube vs Bilibili)",
       "Topic sidebar layout customization",
     ],

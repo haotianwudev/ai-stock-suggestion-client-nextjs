@@ -2,6 +2,18 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2026Q4: Article[] = [
   {
+    title: "Taleb's Dynamic Hedging (Ep. 5): Liquidity Holes",
+    description: "Stop orders and the path of illiquidity, barrier vacuums, 1987 portfolio insurance, and how mechanical vs. behavioral arbitrageurs trigger market squeezes.",
+    slug: "dynamic-hedging-taleb-lesson-5",
+    seriesSlug: "dynamic-hedging-taleb-video-series",
+    date: "December 7, 2026",
+    imageUrl: "https://img.youtube.com/vi/KOCJhLIS3bQ/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/KOCJhLIS3bQ",
+    earlyAccessTier: 4,
+    options: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
     title: "Warren Buffett (1930–2026): Life, Philosophy, Berkshire & Quantitative Finance",
     description: "Buffett died at 96. From a $105k Omaha partnership to a $1.22T Berkshire, see how Wall Street math's fiercest critic quietly reshaped quant finance.",
     slug: "warren-buffett-1930-2026-life-philosophy-quant-finance",

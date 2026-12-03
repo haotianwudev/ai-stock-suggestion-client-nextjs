@@ -115,7 +115,7 @@ export const en = {
   tierUnlock: {
     topicPages: "Topic pages and real-time SPX live options data are now unlocked.",
     comments: "Comments are now unlocked.",
-    premiumAndVideoPlatform: "Premium articles and your preferred video platform are now unlocked.",
+    premiumAndVideoPlatform: "Premium articles, early-access video lessons, and your preferred video platform are now unlocked.",
     pageReview: "You've unlocked a 1:1 page review — reach out via Feedback and I'll review and help improve one of your pages.",
     customVideo: "You've unlocked a custom video — reach out via Feedback and let's set it up.",
     quantNeighborhoodPage: "You've unlocked a dedicated Quant Neighborhood page — reach out via Feedback to get it set up.",
@@ -340,7 +340,7 @@ export const zh: typeof en = {
   tierUnlock: {
     topicPages: "主题页面和实时SPX期权数据已解锁。",
     comments: "评论功能已解锁。",
-    premiumAndVideoPlatform: "付费文章与首选视频平台已解锁。",
+    premiumAndVideoPlatform: "付费文章、视频抢先看与首选视频平台已解锁。",
     pageReview: "你已解锁一对一页面点评——请通过反馈渠道联系我，我会为你评审并改进一个页面。",
     customVideo: "你已解锁定制视频——请通过反馈渠道联系我，我们一起安排。",
     quantNeighborhoodPage: "你已解锁 Quant Neighborhood 专属页面——请通过反馈渠道联系我进行设置。",
