@@ -2,6 +2,18 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2026Q4: Article[] = [
   {
+    title: "Taleb's Dynamic Hedging (Ep. 8): Gamma & Shadow Gamma",
+    description: "Gamma imperfections across an options book, back-month gamma correction, shadow gamma, volatility skew, and GARCH gamma.",
+    slug: "dynamic-hedging-taleb-lesson-8",
+    seriesSlug: "dynamic-hedging-taleb-video-series",
+    date: "December 28, 2026",
+    imageUrl: "https://img.youtube.com/vi/arD1hbO01hU/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/arD1hbO01hU",
+    earlyAccessTier: 4,
+    options: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 7): The Delta & Other Lies",
     description: "Why Black-Scholes is an almost nonparametric system, why delta is not the hedge ratio, cash vs. forward delta, barrier deltas, and bucketing.",
     slug: "dynamic-hedging-taleb-lesson-7",

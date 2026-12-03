@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import Link from "@/components/ui/link";
 import { useMutation, useQuery } from "@apollo/client";
 import { toast } from "sonner";
-import { ArrowLeft, ArrowRight, FileText, BookOpen, ExternalLink, Maximize2, Minimize2, PlayCircle, ImageIcon, Layers, TrendingUp, X, Bookmark, ThumbsUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, FileText, BookOpen, ExternalLink, Maximize2, Minimize2, PlayCircle, ImageIcon, Layers, TrendingUp, X, Bookmark, ThumbsUp, Lock, HeartHandshake } from "lucide-react";
 import { articles } from "@/data/articles";
 import { Article, ArticleLabel } from "@/data/articles/types";
 import { StructuredData, BreadcrumbStructuredData } from "@/components/seo/structured-data";
@@ -31,7 +31,7 @@ import { getTopicsForArticle, getStrategiesForArticle, type TopicLink } from "@/
 import { useUser } from "@/hooks/use-user";
 import { useLanguage } from "@/hooks/use-language";
 import { useBookmarks } from "@/hooks/use-bookmarks";
-import { getTierName, tierUnlockKey } from "@/lib/tiers";
+import { activeEarlyAccessTier, getTierMetadata, getTierName, tierUnlockKey } from "@/lib/tiers";
 import { TierUpDialog } from "@/components/shared/tier-up-dialog";
 import { TierStatusBanner } from "@/components/shared/tier-status-banner";
 import {
@@ -642,6 +642,7 @@ export function ArticleFrame({
   additionalDisclaimer,
 }: ArticleFrameProps) {
   const { t } = useLanguage();
+  const { user, profile, loading: userLoading } = useUser();
   const [paperOpen, setPaperOpen] = useState(false);
   const [wikiOpen, setWikiOpen] = useState(false);
   const currentIndex = articles.findIndex((a) => a.slug === slug);
@@ -681,6 +682,11 @@ export function ArticleFrame({
   const wikiEntry = getWikiEntryForArticle(currentArticle.slug || slug);
   // Each panel card is optional and only appears when there's actually something to show.
   const hasVideo = Boolean(currentArticle.youtubeUrl);
+  const earlyAccessRequiredTier = activeEarlyAccessTier(currentArticle.earlyAccessTier, currentArticle.date);
+  const videoLockedByEarlyAccess =
+    hasVideo &&
+    earlyAccessRequiredTier !== null &&
+    (userLoading || (profile?.tier ?? 1) < earlyAccessRequiredTier);
   const hasPaper = Boolean(currentArticle.googleDoc);
   const hasWiki = !hideWikiTab && Boolean(wikiEntry);
   const topicLinks = getTopicsForArticle(currentArticle.slug || slug);
@@ -753,7 +759,7 @@ export function ArticleFrame({
             {hasPanel ? (
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_336px] gap-8 lg:gap-10 items-start">
                 <article className="min-w-0 order-2 lg:order-1">
-                  {hasVideo ? (
+                  {hasVideo && !videoLockedByEarlyAccess ? (
                     <YoutubeSubscribeGate videoUrl={currentArticle.youtubeUrl!}>{children}</YoutubeSubscribeGate>
                   ) : (
                     children
@@ -771,12 +777,28 @@ export function ArticleFrame({
                   {hasTopics && <TopicsCard links={topicLinks} />}
                   {hasStrategies && <StrategiesCard links={strategyLinks} />}
                   {hasVideo && !hideVideoCard && (
-                    <VideoCard
-                      youtubeUrl={currentArticle.youtubeUrl!}
-                      bilibiliUrl={currentArticle.bilibiliUrl}
-                      title={title}
-                      articleSlug={currentArticle.slug || slug}
-                    />
+                    videoLockedByEarlyAccess && earlyAccessRequiredTier !== null ? (
+                      <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm space-y-3">
+                        <SlotKicker icon={Lock} label={`${getTierMetadata(earlyAccessRequiredTier).shortName}+ Early Access`} tone="accent" />
+                        <p className="text-xs text-gray-600 dark:text-gray-400">
+                          This video is available early for {getTierName(earlyAccessRequiredTier)}+ members and opens publicly on {currentArticle.date}.
+                        </p>
+                        <Link
+                          href={user ? "/donate" : "/settings/profile"}
+                          className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-[#A8672E] hover:bg-[#8f5726] dark:bg-[#D08F52] dark:hover:bg-[#c17f47] text-white dark:text-[#14171B] transition-colors"
+                        >
+                          <HeartHandshake className="h-3.5 w-3.5" />
+                          {user ? "Donate to unlock" : "Log in to check tier"}
+                        </Link>
+                      </div>
+                    ) : (
+                      <VideoCard
+                        youtubeUrl={currentArticle.youtubeUrl!}
+                        bilibiliUrl={currentArticle.bilibiliUrl}
+                        title={title}
+                        articleSlug={currentArticle.slug || slug}
+                      />
+                    )
                   )}
                   {hasPaper && (
                     <PaperCard googleDoc={currentArticle.googleDoc!} onExpand={() => setPaperOpen(true)} />

@@ -122,7 +122,7 @@ export function ArticleCard({ title, description, slug, date, imageUrl, googleDo
                 </span>
               )}
               {/* Toggle chip: swap between infographic and YouTube thumbnail */}
-              {hasAttachedVideo && videoThumbnail && (
+              {hasAttachedVideo && !lockedEarlyAccess && videoThumbnail && (
                 <button
                   onClick={(e) => {
                     e.stopPropagation();

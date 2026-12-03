@@ -1,4 +1,5 @@
 import { Article } from '@/data/articles';
+import { activeEarlyAccessTier } from '@/lib/tiers';
 
 interface StructuredDataProps {
   article: Article;
@@ -42,8 +43,8 @@ export function StructuredData({ article }: StructuredDataProps) {
       '@type': 'Thing',
       name: article.options ? 'Options Trading' : 'Stock Analysis',
     },
-    // Add video structured data if it's a video article
-    ...(article.isVideo && article.youtubeUrl && {
+    // Add video structured data if it's a public video article
+    ...(article.isVideo && article.youtubeUrl && activeEarlyAccessTier(article.earlyAccessTier, article.date) === null && {
       video: {
         '@type': 'VideoObject',
         name: article.title,
