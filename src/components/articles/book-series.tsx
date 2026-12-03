@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from '@/components/ui/link';
-import { GraduationCap, Clock, Lock, PlayCircle, HeartHandshake, Sparkles } from 'lucide-react';
+import { GraduationCap, Clock, Lock, PlayCircle, HeartHandshake, Sparkles, ExternalLink } from 'lucide-react';
 import { VideoCard, SlotKicker } from '@/components/articles/article-frame';
 import { useUser } from '@/hooks/use-user';
 import {
@@ -283,33 +283,39 @@ export function SeriesRoadmap({ lessons, onSelect }: { lessons: SeriesLesson[]; 
                   </td>
                   <td className="px-3 py-2.5 text-right whitespace-nowrap">
                     {l.youtubeUrl ? (
-                      <button
-                        onClick={() => {
-                          onSelect(l.n);
-                          document.getElementById(PLAYER_ID)?.scrollIntoView({ behavior: 'smooth' });
-                        }}
-                        className={
-                          isEarly && tierMeta
-                            ? `inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium hover:opacity-90 ${tierMeta.classes.badge}`
-                            : 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-[#A8672E] dark:bg-[#D08F52] text-white dark:text-[#14171B] hover:opacity-90'
-                        }
-                      >
-                        {isEarly && tierMeta ? (
-                          unlocked ? (
+                      unlocked ? (
+                        <a
+                          href={l.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            isEarly && tierMeta
+                              ? `inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium hover:opacity-90 ${tierMeta.classes.badge}`
+                              : 'inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium bg-[#A8672E] dark:bg-[#D08F52] text-white dark:text-[#14171B] hover:opacity-90'
+                          }
+                        >
+                          {isEarly && tierMeta ? (
                             <>
                               <Sparkles className="h-3 w-3" /> Early Access
                             </>
                           ) : (
                             <>
-                              <Lock className="h-3 w-3" /> {tierMeta.shortName}+ Early
+                              <PlayCircle className="h-3 w-3" /> Watch
                             </>
-                          )
-                        ) : (
-                          <>
-                            <PlayCircle className="h-3 w-3" /> Watch
-                          </>
-                        )}
-                      </button>
+                          )}
+                          <ExternalLink className="h-3 w-3" />
+                        </a>
+                      ) : (
+                        <button
+                          onClick={() => {
+                            onSelect(l.n);
+                            document.getElementById(PLAYER_ID)?.scrollIntoView({ behavior: 'smooth' });
+                          }}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium hover:opacity-90 ${tierMeta?.classes.badge ?? ''}`}
+                        >
+                          <Lock className="h-3 w-3" /> {tierMeta?.shortName}+ Early
+                        </button>
+                      )
                     ) : (
                       <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs bg-zinc-100 dark:bg-zinc-800 text-zinc-500">
                         <Lock className="h-3 w-3" /> Soon

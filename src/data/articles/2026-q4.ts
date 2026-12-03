@@ -2,6 +2,30 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2026Q4: Article[] = [
   {
+    title: "Taleb's Dynamic Hedging (Ep. 7): The Delta & Other Lies",
+    description: "Why Black-Scholes is an almost nonparametric system, why delta is not the hedge ratio, cash vs. forward delta, barrier deltas, and bucketing.",
+    slug: "dynamic-hedging-taleb-lesson-7",
+    seriesSlug: "dynamic-hedging-taleb-video-series",
+    date: "December 21, 2026",
+    imageUrl: "https://img.youtube.com/vi/wFVV4pPOoaw/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/wFVV4pPOoaw",
+    earlyAccessTier: 4,
+    options: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
+    title: "Taleb's Dynamic Hedging (Ep. 6): Volatility & Correlation",
+    description: "Historical volatility, centering around the mean, data filtering, why volatility and correlation are never constant, the Parkinson number, and variance ratios.",
+    slug: "dynamic-hedging-taleb-lesson-6",
+    seriesSlug: "dynamic-hedging-taleb-video-series",
+    date: "December 14, 2026",
+    imageUrl: "https://img.youtube.com/vi/oBZ-Y3a5PtE/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/oBZ-Y3a5PtE",
+    earlyAccessTier: 4,
+    options: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 5): Liquidity Holes",
     description: "Stop orders and the path of illiquidity, barrier vacuums, 1987 portfolio insurance, and how mechanical vs. behavioral arbitrageurs trigger market squeezes.",
     slug: "dynamic-hedging-taleb-lesson-5",
