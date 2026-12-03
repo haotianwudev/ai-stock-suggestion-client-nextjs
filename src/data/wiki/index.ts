@@ -25,6 +25,27 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "quant/ml-for-factor-investing",
+    title: "ML for Factor Investing (Book Series)",
+    articleSlug: "ml-for-factor-investing-video-series",
+    date: "2026-12-09",
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING, ArticleLabel.BOOK],
+    topics: [
+      "factor investing",
+      "machine learning",
+      "fama-macbeth",
+      "anomalies",
+      "regularization",
+      "tree methods",
+      "neural networks",
+      "backtesting",
+      "interpretability",
+      "book summary",
+    ],
+    summary:
+      "Nine-lesson video walkthrough of Coqueret & Guida's Machine Learning for Factor Investing: the 1,207-stock US equity dataset, classic factors and the replication crisis, preprocessing, ridge/lasso, trees, neural nets, validation, backtesting, interpretability, causality, and RL.",
+  },
+  {
     path: "form13f/warren-buffett-legacy",
     title: "Warren Buffett's Legacy (Dec 2026)",
     articleSlug: "warren-buffett-1930-2026-life-philosophy-quant-finance",
