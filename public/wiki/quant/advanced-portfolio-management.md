@@ -74,4 +74,5 @@ $$
 ## Related Reading
 
 - [Advanced Portfolio Management: A 10-Lesson Video Series on Paleologo's Quant Guide](/articles/advanced-portfolio-management-video-series)
-- [Watch on YouTube](https://youtu.be/r2EMjylPTwQ)
+- [Watch Lesson 1 on YouTube](https://youtu.be/r2EMjylPTwQ)
+- [Watch Lesson 2 on YouTube](https://youtu.be/IvtYCtlSlv0)

@@ -28,6 +28,8 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch 4',
     minutes: '7:38',
     focus: 'From one factor to many, time-series vs fundamental vs statistical models, and how a risk model is rebuilt every day.',
+    youtubeUrl: 'https://youtu.be/IvtYCtlSlv0',
+    bilibiliUrl: 'https://www.bilibili.com/video/BV1hN1KzAEJB/',
   },
   {
     n: 3,
