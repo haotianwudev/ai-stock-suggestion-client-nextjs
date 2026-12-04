@@ -2,6 +2,17 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2026Q4: Article[] = [
   {
+    title: "Into the Forest - Machine Learning for Factor Investing (EP4)",
+    description: "Decision trees, random forests, AdaBoost, XGBoost with monotonicity constraints and DART, BART, and support vector machines on equity factors.",
+    slug: "ml-for-factor-investing-lesson-4",
+    seriesSlug: "ml-for-factor-investing-video-series",
+    date: "December 30, 2026",
+    imageUrl: "https://img.youtube.com/vi/IIAqCdhSR8E/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/IIAqCdhSR8E",
+    earlyAccessTier: 4,
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING, ArticleLabel.BOOK],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 8): Gamma & Shadow Gamma",
     description: "Gamma imperfections across an options book, back-month gamma correction, shadow gamma, volatility skew, and GARCH gamma.",
     slug: "dynamic-hedging-taleb-lesson-8",
@@ -12,6 +23,28 @@ export const articles2026Q4: Article[] = [
     earlyAccessTier: 4,
     options: true,
     labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
+    title: "Portfolio Sizing & Risk: Advanced Portfolio Management (Lesson 5)",
+    description: "Sharpe ratio, expected idiosyncratic returns, and why proportional sizing beats mean-variance optimization out of sample.",
+    slug: "advanced-portfolio-management-lesson-5",
+    seriesSlug: "advanced-portfolio-management-video-series",
+    date: "December 25, 2026",
+    imageUrl: "https://img.youtube.com/vi/GMU1gdFQPWw/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/GMU1gdFQPWw",
+    earlyAccessTier: 4,
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
+    title: "Taming the Noise - Machine Learning for Factor Investing (EP3)",
+    description: "Ridge, lasso, and elastic net; sparse hedging for minimum-variance portfolios; and the Bayesian bridge from priors and MCMC to BART.",
+    slug: "ml-for-factor-investing-lesson-3",
+    seriesSlug: "ml-for-factor-investing-video-series",
+    date: "December 23, 2026",
+    imageUrl: "https://img.youtube.com/vi/p-WoGNAnN0I/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/p-WoGNAnN0I",
+    earlyAccessTier: 4,
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING, ArticleLabel.BOOK],
   },
   {
     title: "Taleb's Dynamic Hedging (Ep. 7): The Delta & Other Lies",
