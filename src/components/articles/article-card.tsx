@@ -160,7 +160,7 @@ export function ArticleCard({ title, description, slug, date, imageUrl, googleDo
               </button>
             </div>
             <div className="flex items-center text-xs text-muted-foreground mb-1 gap-2">
-              <span>{date}</span>
+              <span>{requiredEarlyTier !== null ? `Free on ${date}` : date}</span>
               {googleDoc && (
                 <>
                   <span className="mx-1">·</span>

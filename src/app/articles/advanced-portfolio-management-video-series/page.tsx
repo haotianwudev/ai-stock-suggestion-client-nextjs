@@ -1,7 +1,7 @@
 'use client';
 
 import { ArticleFrame } from '@/components/articles/article-frame';
-import { SeriesPlayer, SeriesRoadmap, publishedCount, useSeriesSelection, type SeriesLesson } from '@/components/articles/book-series';
+import { SeriesPlayer, SeriesRoadmap, publishedCount, earlyAccessCount, useSeriesSelection, type SeriesLesson } from '@/components/articles/book-series';
 import { FormulaPanel, Jargon } from '@/components/articles/article-visuals';
 import { BookOpen, Target, ShieldCheck } from 'lucide-react';
 
@@ -31,10 +31,13 @@ const LESSONS: SeriesLesson[] = [
   },
   {
     n: 3,
-    title: 'The Economic Environment',
+    title: 'The Factor Zoo: The Economic Environment',
     chapters: '§5.1',
     minutes: '8:53',
     focus: 'Country, industry, beta and volatility factors — and why betting against beta pays.',
+    youtubeUrl: 'https://youtu.be/-TlJNPteodk',
+    earlyAccessTier: 4,
+    publicDate: 'December 11, 2026',
   },
   {
     n: 4,
@@ -42,6 +45,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: '§5.2–5.4',
     minutes: '9:37',
     focus: 'Short interest, crowding and the deleveraging cycle, momentum vs trend-following, and value as duration.',
+    youtubeUrl: 'https://youtu.be/Z4DyxuwC8Vo',
+    earlyAccessTier: 4,
+    publicDate: 'December 18, 2026',
   },
   {
     n: 5,
@@ -112,10 +118,10 @@ const RISK_MODEL_USES = [
   { name: 'Hedge', text: 'Remove the risk I am not paid to take.' },
 ];
 
-const published = publishedCount(LESSONS);
-
 export default function ArticlePage() {
   const { selected, select } = useSeriesSelection(LESSONS);
+  const published = publishedCount(LESSONS);
+  const early = earlyAccessCount(LESSONS);
 
   return (
     <ArticleFrame slug={SLUG} hideVideoCard>
@@ -128,7 +134,11 @@ export default function ArticlePage() {
             { v: '10', l: 'Video Lessons', s: 'one book, cover to cover' },
             { v: '96 min', l: 'Total Runtime', s: '~10 min per lesson' },
             { v: '211 pp', l: 'Source Book', s: 'Wiley, 2021' },
-            { v: `${published} / ${LESSONS.length}`, l: 'Published So Far', s: 'new lessons added here' },
+            {
+              v: early > 0 ? `${published} + ${early}` : `${published} / ${LESSONS.length}`,
+              l: early > 0 ? 'Public + Early Access' : 'Published So Far',
+              s: early > 0 ? `${published} public · ${early} early access` : 'new lessons added here',
+            },
           ].map((s) => (
             <div key={s.l} className="bg-white dark:bg-zinc-900/90 border border-zinc-200 dark:border-zinc-800 rounded-xl p-4">
               <div className="font-mono text-2xl sm:text-3xl font-semibold tabular-nums text-[#1D8A70] dark:text-[#3CBF9C]">{s.v}</div>

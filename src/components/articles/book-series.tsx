@@ -76,6 +76,7 @@ function EarlyAccessGateCard({
   const tierMeta = getTierMetadata(requiredTier);
   const likesNeeded = LIKE_TIER_LADDER.find((s) => s.tier === requiredTier)?.likesNeeded;
   const donationCents = DONATION_TIER_LADDER.find((s) => s.tier === requiredTier)?.minCents;
+  const donationLabel = donationCents ? `$${(donationCents / 100).toFixed(2)}+` : null;
 
   return (
     <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-sm">
@@ -86,25 +87,30 @@ function EarlyAccessGateCard({
           {tierMeta.shortName}+ {tierName}
         </span>
       </div>
-      <div className="px-6 py-10 sm:py-14 flex flex-col items-center justify-center text-center gap-4 bg-gradient-to-b from-amber-50/50 to-white dark:from-amber-950/20 dark:to-gray-900">
+      <div className="px-6 py-10 sm:py-12 flex flex-col items-center justify-center text-center gap-4 bg-gradient-to-b from-amber-50/50 to-white dark:from-amber-950/20 dark:to-gray-900">
         <div className="flex items-center justify-center size-14 rounded-full bg-amber-600/10 text-amber-600 dark:text-amber-500">
           <Lock className="size-7" />
         </div>
-        <div className="space-y-1.5 max-w-md">
+        <div className="space-y-2 max-w-md">
           <h3 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
-            {tierName}+ Early Access
+            Watch Lesson {lesson.n} Early ({tierName}+)
           </h3>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            Lesson {lesson.n} is available early for {tierName} ({tierMeta.shortName}) members and above
-            {likesNeeded && donationCents
-              ? ` — reach it with ${likesNeeded} video likes or unlock immediately with a $${(donationCents / 100).toFixed(2)}+ donation.`
-              : '.'}
+            {donationLabel ? (
+              <>
+                Donate <strong className="font-mono text-gray-900 dark:text-gray-100">{donationLabel}</strong> total to
+                unlock {tierName} ({tierMeta.shortName}) early access right away
+                {likesNeeded ? ` — or unlock it for free by liking ${likesNeeded} videos.` : '.'}
+              </>
+            ) : (
+              <>Available early for {tierName} ({tierMeta.shortName}) members and above.</>
+            )}
           </p>
-          {lesson.publicDate && (
-            <p className="text-xs font-mono text-gray-500 dark:text-gray-400 pt-1">
-              Opens publicly on {lesson.publicDate}
-            </p>
-          )}
+          <p className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200/80 dark:border-emerald-800/60 bg-emerald-50/70 dark:bg-emerald-950/30 px-3 py-1.5 text-xs text-emerald-800 dark:text-emerald-300">
+            {lesson.publicDate
+              ? `No rush — you can wait and watch this video for free on ${lesson.publicDate}.`
+              : 'No rush — you can wait and watch this video for free once it releases publicly.'}
+          </p>
         </div>
         {signedIn ? (
           <Link
@@ -112,14 +118,14 @@ function EarlyAccessGateCard({
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A8672E] hover:bg-[#8e5625] dark:bg-[#D08F52] dark:hover:bg-[#b87c44] text-white dark:text-[#14171B] font-medium text-sm shadow-sm transition-colors"
           >
             <HeartHandshake className="size-4" />
-            Donate to unlock
+            {donationLabel ? `Donate ${donationLabel} for Early Access` : 'Donate for Early Access'}
           </Link>
         ) : (
           <Link
             href="/settings/profile"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#A8672E] hover:bg-[#8e5625] dark:bg-[#D08F52] dark:hover:bg-[#b87c44] text-white dark:text-[#14171B] font-medium text-sm shadow-sm transition-colors"
           >
-            Log in to check tier
+            Log in to unlock{donationLabel ? ` (${donationLabel} donation)` : ''}
           </Link>
         )}
       </div>
