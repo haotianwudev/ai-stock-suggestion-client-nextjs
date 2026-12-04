@@ -82,13 +82,10 @@ const LESSONS: SeriesLesson[] = [
   },
   {
     n: 7,
-    title: 'Ensembles & Backtesting',
+    title: 'Ensembles & Portfolio Backtesting',
     chapters: 'Ch 11–12',
     minutes: '10:28',
     focus: 'Linear and stacked ensembles, turning predictions into portfolio weights, performance metrics, common backtest errors, non-stationarity, and backtest overfitting.',
-    youtubeUrl: 'https://youtu.be/liIxUernvSQ',
-    earlyAccessTier: 4,
-    publicDate: 'January 20, 2027',
   },
   {
     n: 8,
