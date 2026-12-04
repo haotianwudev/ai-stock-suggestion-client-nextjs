@@ -32,10 +32,13 @@ const LESSONS: SeriesLesson[] = [
   },
   {
     n: 2,
-    title: 'Characteristics, Factor Timing & Data Preprocessing',
+    title: 'Data Alchemy: Characteristics, Factor Timing & Preprocessing',
     chapters: '§3.3–3.5 + Ch 4',
     minutes: '9:43',
     focus: 'Factors vs. firm characteristics, factor momentum, timing and ESG, linking characteristics to ML, plus missing data, outliers, cross-sectional scaling, labelling, and feature persistence.',
+    youtubeUrl: 'https://youtu.be/qU0KuWvf1io',
+    earlyAccessTier: 4,
+    publicDate: 'December 16, 2026',
   },
   {
     n: 3,

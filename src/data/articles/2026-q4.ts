@@ -37,6 +37,17 @@ export const articles2026Q4: Article[] = [
     labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
   },
   {
+    title: "Data Alchemy - Machine Learning for Factor Investing (EP2)",
+    description: "Factors vs. firm characteristics, factor momentum, timing and ESG, plus data preprocessing: missing data, outliers, cross-sectional scaling, labelling, and persistence.",
+    slug: "ml-for-factor-investing-lesson-2",
+    seriesSlug: "ml-for-factor-investing-video-series",
+    date: "December 16, 2026",
+    imageUrl: "https://img.youtube.com/vi/qU0KuWvf1io/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/qU0KuWvf1io",
+    earlyAccessTier: 4,
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING, ArticleLabel.BOOK],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 6): Volatility & Correlation",
     description: "Historical volatility, centering around the mean, data filtering, why volatility and correlation are never constant, the Parkinson number, and variance ratios.",
     slug: "dynamic-hedging-taleb-lesson-6",
