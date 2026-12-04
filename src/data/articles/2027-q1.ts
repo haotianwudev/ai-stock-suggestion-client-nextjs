@@ -166,6 +166,17 @@ export const articles2027Q1: Article[] = [
     labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
   },
   {
+    title: "Ensembles & Backtesting - Machine Learning for Factor Investing (EP7)",
+    description: "Linear and stacked ensembles, turning signals into portfolio weights, performance metrics, common backtest mistakes, non-stationarity, and backtest overfitting.",
+    slug: "ml-for-factor-investing-lesson-7",
+    seriesSlug: "ml-for-factor-investing-video-series",
+    date: "January 20, 2027",
+    imageUrl: "https://img.youtube.com/vi/kyjydM41jzM/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/kyjydM41jzM",
+    earlyAccessTier: 4,
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING, ArticleLabel.BOOK],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 11): The Greeks & Their Behavior",
     description: "Gamma and delta bleed, pinning and behavior going into expiration, ddelta/dvol stability tests, and the moments of an options position.",
     slug: "dynamic-hedging-taleb-lesson-11",
