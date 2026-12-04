@@ -111,9 +111,13 @@ const LESSONS: SeriesLesson[] = [
   },
   {
     n: 11,
-    title: 'The Greeks and Their Behavior',
+    title: 'The Greeks & Their Behavior',
     chapters: 'Ch 11',
+    minutes: '11:19',
     focus: 'Gamma and delta bleed, going into expiration, ddelta/dvol stability tests, moments of a position.',
+    youtubeUrl: 'https://youtu.be/LZ8jGVKru-s',
+    earlyAccessTier: 4,
+    publicDate: 'January 18, 2027',
   },
   {
     n: 12,

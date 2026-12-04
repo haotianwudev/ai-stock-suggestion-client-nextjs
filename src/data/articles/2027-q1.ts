@@ -2,6 +2,18 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2027Q1: Article[] = [
   {
+    title: "Taleb's Dynamic Hedging (Ep. 11): The Greeks & Their Behavior",
+    description: "Gamma and delta bleed, pinning and behavior going into expiration, ddelta/dvol stability tests, and the moments of an options position.",
+    slug: "dynamic-hedging-taleb-lesson-11",
+    seriesSlug: "dynamic-hedging-taleb-video-series",
+    date: "January 18, 2027",
+    imageUrl: "https://img.youtube.com/vi/LZ8jGVKru-s/maxresdefault.jpg",
+    youtubeUrl: "https://youtu.be/LZ8jGVKru-s",
+    earlyAccessTier: 4,
+    options: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 10): Theta & Minor Greeks",
     description: "Modified theta, carry and self-financing portfolios, shadow theta, rho, omega, alpha, and how the full table of Greeks interacts.",
     slug: "dynamic-hedging-taleb-lesson-10",
