@@ -25,6 +25,26 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "macro/mastering-the-market-cycle",
+    title: "Mastering the Market Cycle (Book Series)",
+    articleSlug: "mastering-the-market-cycle-video-series",
+    date: "2026-12-12",
+    labels: [ArticleLabel.MACRO, ArticleLabel.QUANT, ArticleLabel.BOOK],
+    topics: [
+      "market cycles",
+      "howard marks",
+      "shiller cape",
+      "investment clock",
+      "credit cycle",
+      "investor psychology",
+      "kelly criterion",
+      "mean reversion",
+      "book summary",
+    ],
+    summary:
+      "Nine-lesson quantitative walkthrough of Howard Marks's Mastering the Market Cycle: testing the 70:30 jar (Kelly), Shiller CAPE return distributions, Investment Clock regimes, profit leverage, credit spreads, market temperature, and cycle positioning against real market data.",
+  },
+  {
     path: "crypto/bitcoin-ai-quantum-risk",
     title: "Bitcoin's AI & Quantum Crash (Dec 2026)",
     articleSlug: "why-bitcoin-crashed-below-45000-ai-encryption-quantum-risk",
