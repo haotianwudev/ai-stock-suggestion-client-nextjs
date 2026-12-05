@@ -19,6 +19,7 @@ import { canAccessPremiumContent } from "@/lib/tiers";
 import { InstallAppButton } from "@/components/ui/install-app-button";
 import { SectionBoundary } from "@/components/shared/section-boundary";
 import { AuthDialog } from "@/components/auth/auth-dialog";
+import { BookSeriesSection } from "@/components/home/book-series-section";
 
 // Lazy load heavy components
 const DynamicApolloComponents = lazy(() => import("@/components/stock/apollo-stock-data"));
@@ -372,6 +373,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Book Series: entry point to every book video series page */}
+        <BookSeriesSection />
 
         {/* Articles Section */}
         <section className="container max-w-screen-2xl mx-auto space-y-6 py-10 md:py-14 border-t border-gray-200/80 dark:border-gray-800/80 px-4">

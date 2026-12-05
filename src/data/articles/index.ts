@@ -36,3 +36,30 @@ export function isListedArticle(article: Article): boolean {
   return !seriesHubSlugs.has(article.slug);
 }
 
+
+export interface BookSeries {
+  /** The series page's own article entry (title, description, cover, early access). */
+  hub: Article;
+  lessonCount: number;
+  /** Timestamp of the newest lesson, for ordering. */
+  latestLessonTime: number;
+}
+
+/**
+ * Every book video series, newest activity first — derived from the lesson
+ * entries' seriesSlug, so a new series appears on its own once its hub entry exists.
+ */
+export function getBookSeries(): BookSeries[] {
+  const bySlug = new Map<string, BookSeries>();
+  for (const hub of articles) {
+    if (hub.slug && seriesHubSlugs.has(hub.slug)) bySlug.set(hub.slug, { hub, lessonCount: 0, latestLessonTime: 0 });
+  }
+  for (const lesson of articles) {
+    const series = lesson.seriesSlug ? bySlug.get(lesson.seriesSlug) : undefined;
+    if (!series) continue;
+    series.lessonCount += 1;
+    const time = new Date(lesson.date).getTime();
+    if (!Number.isNaN(time)) series.latestLessonTime = Math.max(series.latestLessonTime, time);
+  }
+  return [...bySlug.values()].sort((a, b) => b.latestLessonTime - a.latestLessonTime);
+}
