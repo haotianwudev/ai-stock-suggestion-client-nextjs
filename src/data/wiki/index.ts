@@ -25,6 +25,16 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "crypto/bitcoin-ai-quantum-risk",
+    title: "Bitcoin's AI & Quantum Crash (Dec 2026)",
+    articleSlug: "why-bitcoin-crashed-below-45000-ai-encryption-quantum-risk",
+    date: "2026-12-05",
+    labels: [ArticleLabel.MACRO, ArticleLabel.GEN_AI],
+    topics: ["bitcoin", "quantum computing", "ai cryptanalysis", "post-quantum", "etf flows"],
+    summary:
+      "Why Bitcoin fell below $45,000 on Dec 4, 2026: AI-encryption advisories landed on a market weakened by record ETF outflows, a Fed hike and the Binance hack. Separates classical AI cryptanalysis, quantum risk, and AI-driven hacks, sizes the exposed supply, and maps the BIP-360/361 upgrade path and its post-quantum block-space tax.",
+  },
+  {
     path: "quant/ml-for-factor-investing",
     title: "ML for Factor Investing (Book Series)",
     articleSlug: "ml-for-factor-investing-video-series",
