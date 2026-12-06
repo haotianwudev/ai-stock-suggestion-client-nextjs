@@ -25,6 +25,48 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "quant/the-black-swan",
+    title: "The Black Swan (Book Series)",
+    articleSlug: "the-black-swan-video-series",
+    date: "2027-02-13",
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACRO, ArticleLabel.BOOK],
+    topics: [
+      "black swan",
+      "nassim taleb",
+      "fat tails",
+      "power laws",
+      "extremistan",
+      "var",
+      "barbell strategy",
+      "survivorship bias",
+      "book summary",
+    ],
+    summary:
+      "Nine-lesson quantitative walkthrough of Taleb's The Black Swan tested on 24,848 daily S&P 500 sessions since 1928: 21.7-sigma 1987 crash, SVXY's turkey collapse, narrative fallacy, short-vol skew, barbells, power-law tail indices, and Gaussian VaR failures.",
+  },
+  {
+    path: "quant/elements-of-quantitative-investing",
+    title: "Elements of Quant Investing (Book Series)",
+    articleSlug: "elements-of-quantitative-investing-video-series",
+    date: "2027-02-05",
+    labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
+    topics: [
+      "quantitative investing",
+      "market structure",
+      "factor models",
+      "pca",
+      "backtesting",
+      "rademacher anti-serum",
+      "mean-variance optimization",
+      "market impact",
+      "kelly criterion",
+      "performance attribution",
+      "book summary",
+    ],
+    summary:
+      "Twelve-lesson walkthrough of Giuseppe Paleologo's 2025 textbook The Elements of Quantitative Investing: market structure, GARCH & Kalman filters, fundamental and PCA risk models, Rademacher backtest haircuts, robust MVO, market impact, fractional Kelly, and maximal attribution.",
+  },
+  {
     path: "macro/mastering-the-market-cycle",
     title: "Mastering the Market Cycle (Book Series)",
     articleSlug: "mastering-the-market-cycle-video-series",

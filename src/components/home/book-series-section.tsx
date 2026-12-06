@@ -58,7 +58,7 @@ export function BookSeriesSection() {
         </p>
       </div>
 
-      <div className="grid gap-3 sm:gap-5 grid-cols-2 lg:grid-cols-4 max-w-6xl mx-auto">
+      <div className="grid gap-3 sm:gap-5 grid-cols-2 lg:grid-cols-3 max-w-6xl mx-auto">
         {seriesList.map(({ hub, lessonCount }) => {
           // "Book Name: subtitle" — the book name is the card heading.
           const [bookName, ...rest] = hub.title.split(":");
