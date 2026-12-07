@@ -57,6 +57,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch VIII',
     minutes: '9:46',
     focus: 'How risk tolerance flattens or steepens the capital market line (2007 vs. 2008), credit spread quintiles vs. forward returns, the VIX paradox, expected-loss ladders, and leverage multipliers.',
+    youtubeUrl: 'https://youtu.be/MYXUccGqiyc',
+    earlyAccessTier: 4,
+    publicDate: 'January 2, 2027',
   },
   {
     n: 5,
@@ -64,6 +67,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch IX–X',
     minutes: '7:44',
     focus: 'Credit amplitude vs. GDP and profits, Fed Senior Loan Officer Survey (SLOOS) leading charge-offs by 4 quarters, excess bond premium horizons, commercial paper freezes, and distressed debt.',
+    youtubeUrl: 'https://youtu.be/WaLDIwt6EiU',
+    earlyAccessTier: 4,
+    publicDate: 'January 9, 2027',
   },
   {
     n: 6,
@@ -71,6 +77,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch XI–XII',
     minutes: '10:28',
     focus: 'Housing starts per capita, time-to-build lags and the cobweb model, Shiller excess volatility, loss aversion, three stages of bull and bear markets, and CAPE-decile return distributions.',
+    youtubeUrl: 'https://youtu.be/ZZdy15rR_tI',
+    earlyAccessTier: 4,
+    publicDate: 'January 16, 2027',
   },
   {
     n: 7,
@@ -78,6 +87,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch XIII',
     minutes: '12:28',
     focus: 'A 5-input no-look-ahead market temperature composite, tranche default correlation, dollar-cost averaging vs. waiting for confirmation, and why selling at the bottom is the cardinal sin.',
+    youtubeUrl: 'https://youtu.be/X5ToCrm1km4',
+    earlyAccessTier: 4,
+    publicDate: 'January 23, 2027',
   },
   {
     n: 8,
@@ -85,6 +97,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch XIV–XVI',
     minutes: '12:22',
     focus: 'Aggressive vs. defensive calibration, market-timer hit-rate simulations, CAPE timing rule limits and non-stationarity, few big calls vs. breadth, survivorship bias, and factor rotation decay.',
+    youtubeUrl: 'https://youtu.be/oK-WmR6S0zA',
+    earlyAccessTier: 4,
+    publicDate: 'January 30, 2027',
   },
   {
     n: 9,
@@ -92,6 +107,9 @@ const LESSONS: SeriesLesson[] = [
     chapters: 'Ch XVII–XVIII',
     minutes: '9:29',
     focus: 'The Great Moderation and “this time is different” myths, Marks’s three-part essence of cycles, a live “where are we now” dashboard (CAPE, spreads, lending, sentiment, clock), and series wrap-up.',
+    youtubeUrl: 'https://youtu.be/aVH5TCSRDf8',
+    earlyAccessTier: 4,
+    publicDate: 'February 6, 2027',
   },
 ];
 
