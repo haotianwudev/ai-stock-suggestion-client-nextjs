@@ -168,6 +168,17 @@ export const articles2026Q4: Article[] = [
     labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING, ArticleLabel.BOOK],
   },
   {
+    title: "Defining, Detecting, and Quantifying Financial Market Liquidity Dry-Ups",
+    description: "Liquidity dries up when dealer balance sheets snap. A four-layer, nine-feed stress score separates 2008 and 2020 dash-for-cash from repo and VIX false alarms.",
+    slug: "defining-detecting-quantifying-market-liquidity-dry-ups",
+    date: "December 9, 2026",
+    imageUrl: "https://i.imgur.com/49wCnTX.jpeg",
+    infographicUrl: "https://i.imgur.com/49wCnTX.jpeg",
+    deepResearch: true,
+    googleDoc: "https://docs.google.com/document/d/e/2PACX-1vQBUhHwESAbEnCXdS1_H5vFGRuuvCjNPLiZorlP5U8OqJ2sTUNpv0JzXR04VvMkOKTYMhVFLXVAoM1D/pub",
+    labels: [ArticleLabel.MACRO, ArticleLabel.QUANT],
+  },
+  {
     title: "Taleb's Dynamic Hedging (Ep. 5): Liquidity Holes",
     description: "Stop orders and the path of illiquidity, barrier vacuums, 1987 portfolio insurance, and how mechanical vs. behavioral arbitrageurs trigger market squeezes.",
     slug: "dynamic-hedging-taleb-lesson-5",

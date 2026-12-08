@@ -25,6 +25,16 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "macro/liquidity-dry-ups",
+    title: "Liquidity Dry-Ups: Detection Framework",
+    articleSlug: "defining-detecting-quantifying-market-liquidity-dry-ups",
+    date: "2026-12-09",
+    labels: [ArticleLabel.MACRO, ArticleLabel.QUANT],
+    topics: ["liquidity", "dash for cash", "repo", "sofr", "srf", "move index", "credit spreads", "vix term structure", "kyle lambda", "margin spiral", "stress index"],
+    summary:
+      "How to define, detect and score a market liquidity dry-up: microstructure and funding-liquidity theory, a four-layer indicator matrix, a four-regime taxonomy, crisis calibration from 2008 to 2024, false-positive filters, and a nine-feed Liquidity Stress Score with breadth and persistence gates.",
+  },
+  {
     path: "quant/the-black-swan",
     title: "The Black Swan (Book Series)",
     articleSlug: "the-black-swan-video-series",
