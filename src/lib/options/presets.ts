@@ -35,8 +35,9 @@ function nearestByStrike(contracts: ChainContract[], spot: number): ChainContrac
 }
 
 // Real strikes/premiums, but the *target deltas themselves* are conventional retail defaults
-// (documented per group below), not derived from a backtest — unlike Iron Condor's 0.10/0.16,
-// which came directly from sophie-option-research's real iron_condor_45dte.yaml config.
+// (documented per group below), not derived from a backtest. Iron Condor's 0.10/0.16 came from an old
+// sophie-option-research study (iron_condor_45dte.yaml, run on optopsy 2.3), removed in the 2026-12-26 research
+// reset and not re-validated: it is a conventional default too until the new research publishes evidence.
 function buildCallButterflyLegs(chain: ExpirationChain, spot: number): OptionLeg[] {
     // Structural constraint, not a modeling choice: a butterfly is defined by equal-width wings
     // around the body, so this resolves the upper wing by delta and then mirrors that exact
@@ -112,8 +113,8 @@ function buildBufferedLegs(chain: ExpirationChain, spot: number): OptionLeg[] {
 
 export const STRATEGY_PRESETS: StrategyPreset[] = [
     {
-        // Deltas straight from sophie-option-research's real iron_condor_45dte.yaml backtest
-        // config (see select-default-legs.ts's original comment) — 165 real trades used these.
+        // Deltas from an old sophie-option-research study (iron_condor_45dte.yaml, 165 trades on
+        // optopsy 2.3), removed in the 2026-12-26 research reset: a conventional default, not backtested.
         // Declared as [longPut, shortPut, shortCall, longCall] — buildPresetLegs' two-pass
         // resolver doesn't need declaration order to match dependency order (furtherThan just
         // names an index), so this stays in the conventional display order consumers expect.
