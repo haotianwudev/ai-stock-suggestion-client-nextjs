@@ -25,6 +25,28 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "quant/china-a-share-quant",
+    title: "China A-Share Quant Research",
+    articleSlug: "tested-quantitative-research-ideas-chinese-a-share-market",
+    date: "2027-01-03",
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING],
+    topics: [
+      "china a-shares",
+      "ch-3",
+      "ch-4",
+      "microstructure",
+      "jingong",
+      "factor slicing",
+      "transformers",
+      "llm factor mining",
+      "favor",
+      "reinforcement learning",
+      "csrc regulation",
+    ],
+    summary:
+      "Empirical synthesis of Chinese A-share quant research (2024–2026): CH-3/CH-4 asset pricing, multiple-testing attrition (37/469 anomalies), CSRC HFT and short-sale guardrails, JinGong high-frequency-to-low-frequency slicing, tick-level Transformers, FaVOR LLM validation, and PPO regime-aware RL weighting.",
+  },
+  {
     path: "macro/liquidity-dry-ups",
     title: "Liquidity Dry-Ups: Detection Framework",
     articleSlug: "defining-detecting-quantifying-market-liquidity-dry-ups",

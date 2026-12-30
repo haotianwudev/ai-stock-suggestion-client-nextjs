@@ -354,6 +354,19 @@ export const articles2027Q1: Article[] = [
     labels: [ArticleLabel.QUANT, ArticleLabel.BOOK],
   },
   {
+    title: "Tested Quantitative Research Ideas from the Chinese A-Share Market",
+    description:
+      "High-conviction empirical evidence across China-specific asset pricing (CH-3/CH-4), high-frequency-to-low-frequency microstructure slicing, tick-level Transformers, and closed-loop LLM factor validation—evaluated against 2024–2026 crowding shocks and regulatory guardrails.",
+    slug: "tested-quantitative-research-ideas-chinese-a-share-market",
+    date: "January 3, 2027",
+    imageUrl: "https://i.imgur.com/PbxxpQu.jpeg",
+    infographicUrl: "https://i.imgur.com/PbxxpQu.jpeg",
+    googleDoc:
+      "https://docs.google.com/document/d/e/2PACX-1vShHvEqEImTum79XXx6LFd5p74B74oXaOyzs3FULPZ-FAYXfe_LTefE2f0iF5Q5g4ZPZBULwt6bSwpZ/pub",
+    deepResearch: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING],
+  },
+  {
     title: "Mastering the Market Cycle (Ep. 4): Risk & Credit Spreads",
     description: "How investor risk tolerance flattens the capital market line in booms and steepens it in panics (2007 vs. 2008), credit spread quintiles vs. forward returns, and leverage multipliers.",
     slug: "mastering-the-market-cycle-lesson-4",
