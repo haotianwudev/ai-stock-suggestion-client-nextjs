@@ -2,18 +2,43 @@
 User-agent: *
 Allow: /
 
-# SEO-tool and bulk scraper crawlers: no search traffic in return, and every
-# page they sweep is an uncached ISR read on Vercel. Search engines and AI
-# search crawlers stay allowed above.
+# AhrefsBot
 User-agent: AhrefsBot
+Disallow: /
+
+# SemrushBot
 User-agent: SemrushBot
+Disallow: /
+
+# MJ12bot
 User-agent: MJ12bot
+Disallow: /
+
+# DotBot
 User-agent: DotBot
+Disallow: /
+
+# BLEXBot
 User-agent: BLEXBot
+Disallow: /
+
+# DataForSeoBot
 User-agent: DataForSeoBot
+Disallow: /
+
+# PetalBot
 User-agent: PetalBot
+Disallow: /
+
+# Bytespider
 User-agent: Bytespider
+Disallow: /
+
+# SeekportBot
 User-agent: SeekportBot
+Disallow: /
+
+# serpstatbot
 User-agent: serpstatbot
 Disallow: /
 

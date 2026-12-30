@@ -8,6 +8,11 @@ module.exports = {
         userAgent: '*',
         allow: '/',
       },
+      // SEO-tool and bulk scraper crawlers: no search traffic in return, and every page they sweep is an
+      // uncached ISR read on Vercel. Search engines and AI search crawlers stay allowed above. These must live
+      // here, not in public/robots.txt: next-sitemap rewrites that file on every build.
+      ...['AhrefsBot', 'SemrushBot', 'MJ12bot', 'DotBot', 'BLEXBot', 'DataForSeoBot', 'PetalBot', 'Bytespider',
+        'SeekportBot', 'serpstatbot'].map((userAgent) => ({ userAgent, disallow: '/' })),
     ],
     additionalSitemaps: [
       'https://www.sophie-ai-finance.com/sitemap.xml',
