@@ -28,7 +28,7 @@ export const wikiEntries: WikiEntry[] = [
     path: "quant/china-a-share-quant",
     title: "China A-Share Quant Research",
     articleSlug: "tested-quantitative-research-ideas-chinese-a-share-market",
-    date: "2027-01-03",
+    date: "2026-12-30",
     labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING],
     topics: [
       "china a-shares",

@@ -2,6 +2,21 @@ import { Article, ArticleLabel } from './types';
 
 export const articles2026Q4: Article[] = [
   {
+    title: "中国A股量化研究实证全景（2024–2026）",
+    description:
+      "系统梳理2024至2026年中国A股市场高置信度量化实证研究：涵盖本土去壳定价模型（CH-3/CH-4）、高频因子低频化与行为切割、逐笔Transformer与端到端组合优化，以及大模型闭环因子挖掘与可观测分布验证。",
+    slug: "tested-quantitative-research-ideas-chinese-a-share-market",
+    date: "December 30, 2026",
+    imageUrl: "https://img.youtube.com/vi/cGuErxklKXg/maxresdefault.jpg",
+    infographicUrl: "https://i.imgur.com/PbxxpQu.jpeg",
+    youtubeUrl: "https://youtu.be/cGuErxklKXg",
+    googleDoc:
+      "https://docs.google.com/document/d/e/2PACX-1vShHvEqEImTum79XXx6LFd5p74B74oXaOyzs3FULPZ-FAYXfe_LTefE2f0iF5Q5g4ZPZBULwt6bSwpZ/pub",
+    deepResearch: true,
+    premiumContent: true,
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACHINE_LEARNING],
+  },
+  {
     title: "Into the Forest - Machine Learning for Factor Investing (EP4)",
     description: "Decision trees, random forests, AdaBoost, XGBoost with monotonicity constraints and DART, BART, and support vector machines on equity factors.",
     slug: "ml-for-factor-investing-lesson-4",

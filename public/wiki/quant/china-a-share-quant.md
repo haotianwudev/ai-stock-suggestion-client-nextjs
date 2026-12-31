@@ -2,7 +2,7 @@
 path: quant/china-a-share-quant
 title: China A-Share Quant Research
 articleSlug: tested-quantitative-research-ideas-chinese-a-share-market
-date: 2027-01-03
+date: 2026-12-30
 labels: [Quantitative Finance, Machine Learning]
 related: []
 ---
@@ -134,4 +134,5 @@ $$
 ## Related Reading
 
 - [Tested Quantitative Research Ideas from the Chinese A-Share Market](/articles/tested-quantitative-research-ideas-chinese-a-share-market)
+- [Watch on YouTube](https://youtu.be/cGuErxklKXg)
 - [Full Research Paper](https://docs.google.com/document/d/e/2PACX-1vShHvEqEImTum79XXx6LFd5p74B74oXaOyzs3FULPZ-FAYXfe_LTefE2f0iF5Q5g4ZPZBULwt6bSwpZ/pub)

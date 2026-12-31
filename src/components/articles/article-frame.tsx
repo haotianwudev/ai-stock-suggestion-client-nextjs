@@ -687,6 +687,12 @@ export function ArticleFrame({
     hasVideo &&
     earlyAccessRequiredTier !== null &&
     (userLoading || (profile?.tier ?? 1) < earlyAccessRequiredTier);
+  const PREMIUM_VIDEO_TIER = 4;
+  const videoLockedByPremium =
+    hasVideo &&
+    Boolean(currentArticle.premiumContent) &&
+    (userLoading || (profile?.tier ?? 1) < PREMIUM_VIDEO_TIER);
+  const videoLocked = videoLockedByEarlyAccess || videoLockedByPremium;
   const hasPaper = Boolean(currentArticle.googleDoc);
   const hasWiki = !hideWikiTab && Boolean(wikiEntry);
   const topicLinks = getTopicsForArticle(currentArticle.slug || slug);
@@ -760,7 +766,7 @@ export function ArticleFrame({
               <div className="grid grid-cols-1 lg:grid-cols-[1fr_336px] gap-8 lg:gap-10 items-start">
                 <article className="min-w-0 order-2 lg:order-1">
                   {/* Book series pages (hideVideoCard) manage their own lesson & early-access gating and stay readable without a subscribe/login block. */}
-                  {hasVideo && !hideVideoCard && !videoLockedByEarlyAccess ? (
+                  {hasVideo && !hideVideoCard && !videoLocked ? (
                     <YoutubeSubscribeGate videoUrl={currentArticle.youtubeUrl!}>{children}</YoutubeSubscribeGate>
                   ) : (
                     children
@@ -807,6 +813,37 @@ export function ArticleFrame({
                               ? donationLabel
                                 ? `Donate ${donationLabel} for Early Access`
                                 : "Donate for Early Access"
+                              : "Log in to check tier"}
+                          </Link>
+                        </div>
+                      );
+                    })() : videoLockedByPremium ? (() => {
+                      const donationCents = DONATION_TIER_LADDER.find((s) => s.tier === PREMIUM_VIDEO_TIER)?.minCents;
+                      const donationLabel = donationCents ? `$${(donationCents / 100).toFixed(2)}+` : null;
+                      const likesNeeded = LIKE_TIER_LADDER.find((s) => s.tier === PREMIUM_VIDEO_TIER)?.likesNeeded;
+                      return (
+                        <div className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl p-4 shadow-sm space-y-3">
+                          <SlotKicker icon={Lock} label={`${getTierMetadata(PREMIUM_VIDEO_TIER).shortName}+ Premium Video`} tone="accent" />
+                          <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                            {donationLabel ? (
+                              <>
+                                Premium members only ({getTierName(PREMIUM_VIDEO_TIER)}+). Donate{" "}
+                                <strong className="font-mono text-gray-900 dark:text-gray-100">{donationLabel}</strong> total
+                                {likesNeeded ? ` (or like ${likesNeeded} videos)` : ""} to unlock this video.
+                              </>
+                            ) : (
+                              <>Exclusive to {getTierName(PREMIUM_VIDEO_TIER)}+ Premium members.</>
+                            )}
+                          </p>
+                          <Link
+                            href={user ? "/donate" : "/settings/profile"}
+                            className="w-full inline-flex items-center justify-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-[#A8672E] hover:bg-[#8f5726] dark:bg-[#D08F52] dark:hover:bg-[#c17f47] text-white dark:text-[#14171B] transition-colors"
+                          >
+                            <HeartHandshake className="h-3.5 w-3.5" />
+                            {user
+                              ? donationLabel
+                                ? `Unlock Premium (${donationLabel})`
+                                : "Unlock Premium"
                               : "Log in to check tier"}
                           </Link>
                         </div>
