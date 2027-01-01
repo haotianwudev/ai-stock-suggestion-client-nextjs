@@ -25,6 +25,45 @@ export interface WikiEntry {
 // Newest first. New entries are prepended here by the sophie-deep-research-article skill.
 export const wikiEntries: WikiEntry[] = [
   {
+    path: "macro/2027-outlook",
+    title: "2027 Outlook: Cost-of-Capital Reckoning",
+    articleSlug: "2027-macro-outlook-cost-of-capital-reckoning",
+    date: "2027-01-03",
+    labels: [ArticleLabel.MACRO, ArticleLabel.QUANT],
+    topics: [
+      "annual outlook",
+      "fed policy",
+      "stagflation",
+      "ai capex",
+      "equity valuation",
+      "credit",
+      "sovereign risk",
+      "cross-asset",
+    ],
+    summary:
+      "Five 2027 scenarios behind a cost-of-capital reckoning: synchronized rate hikes, why the risk is Stagflation Lite rather than the 1970s, the AI financing shakeout, Wall Street's 2,500-point S&P split, refinancing walls, and a cross-asset playbook with tripwires.",
+  },
+  {
+    path: "macro/quant-year-in-review-2026",
+    title: "Quant & Trading Year in Review (2026)",
+    articleSlug: "quant-finance-trading-2026-year-in-review",
+    date: "2027-01-01",
+    labels: [ArticleLabel.QUANT, ArticleLabel.MACRO, ArticleLabel.GEN_AI],
+    topics: [
+      "year in review",
+      "hedge fund performance",
+      "pod shops",
+      "dispersion",
+      "ctas",
+      "market makers",
+      "agentic ai",
+      "regulation",
+      "market structure",
+    ],
+    summary:
+      "How 2026's regime shocks split quant winners from losers: macro and leverage-driven unwinds, what worked and failed by strategy, a fund and market-maker scorecard against the 8.2% hurdle, agentic AI's reality check, market-structure and regulatory changes, and 2027 watchpoints.",
+  },
+  {
     path: "quant/china-a-share-quant",
     title: "China A-Share Quant Research",
     articleSlug: "tested-quantitative-research-ideas-chinese-a-share-market",
